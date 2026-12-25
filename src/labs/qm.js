@@ -31,7 +31,12 @@ export function qmLab(root) {
   const maps = h('div', { class: 'maps' }),
     expr = h('p', { class: 'expr', 'aria-live': 'polite' }),
     cost = h('p'),
-    steps = h('ol', { class: 'steps' });
+    steps = h('ol', { class: 'steps' }),
+    fold = h('summary'),
+    working = h('details', { class: 'working', ontoggle: () => title() }, fold, steps),
+    title = () => (fold.textContent = working.open ? 'Hide the steps' : 'Show every step');
+  working.open = matchMedia('(min-width: 641px)').matches;
+  title();
   root.append(
     h(
       'div',
@@ -72,7 +77,7 @@ export function qmLab(root) {
         err,
       ),
     ),
-    steps,
+    working,
   );
   function resize(k) {
     const o = Array(2 ** k).fill(0);
@@ -359,7 +364,7 @@ export function qmLab(root) {
             ),
           );
     const some = res.min.length + res.dc.length > 0;
-    steps.hidden = !some;
+    working.hidden = !some;
     steps.replaceChildren(
       h(
         'li',
@@ -377,7 +382,7 @@ export function qmLab(root) {
         h('h4', { text: 'Pick the prime implicants that are needed' }),
         h('p', {
           class: 'prose',
-          text: 'A minterm covered by only one prime implicant makes it essential (the highlighted crosses). After those, the program keeps taking whichever one covers the most minterms still left. That greedy choice can miss the smallest answer when there are five or more variables, which I say in the report.',
+          text: 'A minterm covered by only one prime implicant makes it essential (the highlighted crosses). After those, the program keeps taking whichever one covers the most minterms still left. That greedy choice can miss the smallest answer when there are five or more variables, which I say in the report. The green rows are in the answer.',
         }),
         chart,
       ),

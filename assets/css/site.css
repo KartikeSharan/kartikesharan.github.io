@@ -200,15 +200,18 @@ pre {
 .skip {
   position: fixed;
   left: 10px;
-  top: -80px;
+  top: 10px;
   z-index: 50;
+  opacity: 0;
+  pointer-events: none;
   background: var(--gold);
   color: #14100a;
   padding: 10px 16px;
   font-weight: 680;
 }
 .skip:focus {
-  top: 10px;
+  opacity: 1;
+  pointer-events: auto;
 }
 .quiet {
   color: var(--soft);
@@ -1081,6 +1084,9 @@ summary:hover {
 }
 
 /* 64-QAM panel */
+.msg {
+  margin-bottom: 16px;
+}
 .msg label {
   display: block;
 }
@@ -1302,6 +1308,14 @@ summary:hover {
   font-style: normal;
   color: var(--silk-soft);
 }
+.working > summary {
+  margin-top: 26px;
+  padding: 9px 16px;
+  border: 1.5px solid #7f958a;
+  border-radius: 4px;
+  color: var(--ink);
+  font-weight: 620;
+}
 .steps {
   margin: 28px 0 0;
   padding: 0;
@@ -1396,6 +1410,57 @@ summary:hover {
   text-align: left;
   white-space: nowrap;
   color: var(--soft);
+}
+@media (max-width: 640px) {
+  /* the rounds go one above the other with their terms side by side, so nothing runs off the screen */
+  .rounds {
+    display: grid;
+    gap: 22px;
+    overflow: visible;
+  }
+  .round {
+    min-width: 0;
+  }
+  .round table {
+    display: block;
+  }
+  .round tbody {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .round tr {
+    padding: 2px 9px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+  }
+  .round tr.gap {
+    flex: 0 0 100%;
+    padding: 0;
+    border: 0;
+  }
+  .round tr.prime {
+    background: #fdf3da;
+    border-color: #d9b45f;
+  }
+  .round td {
+    padding: 2px 0;
+    border: 0;
+  }
+  .round tr.gap td {
+    padding-top: 4px;
+  }
+  .round .covers {
+    max-width: 220px;
+    padding-left: 9px;
+    white-space: normal;
+  }
+  .pic :is(th, td) {
+    padding: 5px 6px;
+  }
+  .pic :is(th, td):last-child {
+    display: none; /* the green rows already say which ones are used */
+  }
 }
 
 /* the copper layers of a board, side by side */

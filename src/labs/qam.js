@@ -72,13 +72,14 @@ export function linkLab(root) {
         text: 'Type anything, then add noise or walk away from the mast. The message is scrambled, sent as 64-QAM, and decided point by point at the receiver.',
       }),
     ),
+    h('div', { class: 'msg' }, h('label', { for: 'qam-msg', text: 'Your message' }), ta),
     h('div', { class: 'ctls' }, snr.root, km.root, rs.root),
     h(
       'div',
       { class: 'btns' },
-      button('24 dB', () => go(24)),
-      button('18 dB', () => go(18)),
-      button('6 dB', () => go(6)),
+      button('Near, 24 dB', () => go(24)),
+      button('Middle, 18 dB', () => go(18)),
+      button('Far, 6 dB', () => go(6)),
       button(
         'Send it again',
         () => {
@@ -88,7 +89,6 @@ export function linkLab(root) {
         'gold',
       ),
     ),
-    h('div', { class: 'msg' }, h('label', { for: 'qam-msg', text: 'Your message' }), ta),
     h('p', { style: 'margin:14px 0 0', text: 'What arrives' }),
     got,
     say,

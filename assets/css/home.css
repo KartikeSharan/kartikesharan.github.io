@@ -243,6 +243,11 @@ details > summary {
   .home .chip nav a {
     padding-inline: clamp(4px, 1.9vw, 12px);
   }
+  .home .chip nav a::after {
+    bottom: 0; /* the page scrolls under this menu, so the leads stay inside it */
+    height: 5px;
+    border-radius: 2px 2px 0 0;
+  }
   html {
     scroll-padding-top: 66px; /* links land just below the menu */
   }

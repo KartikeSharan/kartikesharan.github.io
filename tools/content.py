@@ -578,7 +578,7 @@ def pages(b):
         sec(
             'Before and after',
             prose(
-                '<p>The rover starts out facing −12° and is told to turn to 55°. With the gain in the brief it swings back and forth for 11 seconds. With my final design it settles on 55° in 2.5.</p>'
+                '<p>The rover starts out facing −12° and is told to turn to 55°. With the gain in the brief it swings back and forth for 11 seconds. With my final design it settles on 55° in 2.5 seconds.</p>'
             ),
             figs(
                 fig(
@@ -788,7 +788,7 @@ def pages(b):
     add(
         'line-following-robot',
         'Line-following robot',
-        'This year’s team design project: a robot that follows a line and makes its own decisions. I lead a team of six.',
+        'This year’s team design project: a robot that has to follow a line and make its own decisions. I lead a team of six.',
         'pwm',
         [
             ('Course', 'Team Design Project 3, Glasgow, 2026 to 2027'),
@@ -1216,7 +1216,7 @@ YEARS = [
                 'Maths and Physics Tutor',
                 'Self-employed since 2024',
                 'Tutoring since 2022',
-                ['All ten of last year’s students got an A or B, and 80% of those applying to university got their first choice.'],
+                ['Taught about ten students last year. They all got an A or B, and 80% got into their first-choice university.'],
             ),
         ],
     ),
@@ -1264,7 +1264,7 @@ YEAR3 = [
 SKILLS = [
     ('KiCad', 'A six-layer board with blind vias and a two-layer drone kit, with their checks, Gerbers and assembly files'),
     ('OrCAD Capture and Allegro', 'Year 1 boards, designed, built and tested, and the Year 2 design labs'),
-    ('Verilog and Vivado', 'The RISC16 processor, its control unit and its testbenches'),
+    ('Verilog and Vivado', 'The RISC16 processor: its ALU, part of its control unit and its tests'),
     ('VHDL and Quartus', 'Logic on a MAX 10 FPGA'),
     ('C and C++ on Arm Cortex-M', 'STM32 with Mbed OS, and an NXP KL25Z at register level'),
     ('SPI, I2C, UART, PWM and interrupts', 'Sensor drivers, motor control and debug output'),

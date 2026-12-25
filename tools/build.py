@@ -19,7 +19,7 @@ MASKS = [
     ('purple', '#452472', 'Purple'),
     ('red', '#881a21', 'Red'),
 ]
-VER = '20261226'  # change this with every publish, so that browsers fetch the new CSS and scripts
+VER = '20261227'  # change this with every publish, so that browsers fetch the new CSS and scripts
 WIDE = '(min-width: 960px) and (min-aspect-ratio: 1/1)'  # where the 3D board is shown: the same rule is in home.css and home.js
 NARROW = 'not all and ' + WIDE
 BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
