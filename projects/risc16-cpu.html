@@ -4,98 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RISC16 processor: Kartike Sharan</title>
-<meta name="description" content="A 16-bit processor in Verilog, built on a course framework at UESTC. After the course I reviewed it, found seven problems and wrote a revised version with a self-checking testbench.">
+<meta name="description" content="A 16-bit processor in Verilog from my semester in Chengdu, then a review that found seven problems and a revised version that fixes them.">
 <meta name="author" content="Kartike Sharan">
-<meta name="theme-color" content="#123f2a">
+<meta name="theme-color" content="#0a3a2d">
 <link rel="canonical" href="https://kartikesharan.github.io/projects/risc16-cpu.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="RISC16 processor: Kartike Sharan">
-<meta property="og:description" content="A 16-bit processor in Verilog, built on a course framework at UESTC. After the course I reviewed it, found seven problems and wrote a revised version with a self-checking testbench.">
+<meta property="og:description" content="A 16-bit processor in Verilog from my semester in Chengdu, then a review that found seven problems and a revised version that fixes them.">
 <meta property="og:url" content="https://kartikesharan.github.io/projects/risc16-cpu.html">
-<meta property="og:image" content="https://kartikesharan.github.io/assets/img/og.png">
+<meta property="og:image" content="https://kartikesharan.github.io/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/b612-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css">
-<script>try{var m=localStorage.getItem('mask');if(m&&m!=='green')document.documentElement.setAttribute('data-mask',m);}catch(e){}</script>
+<link rel="preload" href="../assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/routed-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=20261225">
+<script>try{var m=localStorage.getItem('mask');if(/^(black|blue|purple|red)$/.test(m))document.documentElement.setAttribute('data-mask',m)}catch(e){}</script>
 </head>
-<body>
+<body class="">
 <a class="skip" href="#main">Skip to content</a>
-<header class="topbar">
-  <div class="wrap">
-    <a class="home" href="../index.html">Kartike Sharan</a>
-    <nav aria-label="Site"><a href="../index.html#projects">All projects</a></nav>
-  </div>
-</header>
-<main id="main" class="wrap">
-<div class="doc-head">
-  <span class="ref">U3</span>
-  <h1>RISC16 processor</h1>
-  <p class="summary">A 16-bit processor in Verilog, built on a course framework at UESTC. After the course I reviewed it, found seven problems and wrote a revised version with a self-checking testbench.</p>
-  <dl class="facts">
-  <div><dt>Course</dt><dd>Digital Logic Design, Glasgow College UESTC (2026)</dd></div>
-  <div><dt>Instruction set</dt><dd>16-bit: 4-bit opcode, two 2-bit register fields, 8-bit immediate</dd></div>
-  <div><dt>Tools</dt><dd>Verilog, Vivado, FPGA board</dd></div>
-  <div><dt>Review</dt><dd>November 2026, with help from an AI assistant</dd></div>
-  <div><dt>Result</dt><dd>The new testbench catches 8 of 8 injected bugs; the original test caught 2</dd></div>
-  </dl>
-</div>
-<article class="doc">
-
-<section>
-<h2>The design</h2>
-<div class="prose">
-<p>The processor has four 16-bit registers and a datapath made of a register file, an operand multiplexer, a seven-operation ALU and a program counter. A multi-cycle control unit steps each instruction through Fetch, Decode, Execute and Write back, and a handshake from the ALU holds Execute until the result is ready.</p>
-<p>The course supplied the module framework and, from Lab 4 on, a completed control unit. My parts of the submitted design were the ALU's operations, completing the AND and OR branches of the control FSM, the system testbench and an 11-instruction test program in ROM, plus the design report. I simulated it in Vivado and ran its modules on an FPGA board.</p>
-</div>
-<figure class="fig ">
-  <div class="frame paper"><img src="../assets/img/cpu-rtl-datapath.webp" alt="Vivado RTL schematic of the processor datapath" loading="lazy"></div>
-  <figcaption><b>Figure 1.</b> The datapath as Vivado elaborated it, from the course version.</figcaption>
-</figure>
-</section>
-
-<section>
-<h2>Reviewing it after the course</h2>
-<div class="prose">
-<p>In November 2026, with help from an AI assistant, I rebuilt the submitted design from my report, re-simulated it and went through it line by line. It reproduced my report's results exactly, and it also had problems:</p>
-<ul>
-<li>The test program couldn't catch ALU bugs. Most operands were zero, AND never ran and results were checked by eye.</li>
-<li>Three instructions in the course's own instruction set (move between registers, add between registers, AND with an immediate) had no decode case, so the control FSM got stuck in Decode.</li>
-<li>No instruction selected the two shift operations, so the processor could only use five of the ALU's seven.</li>
-<li>My report misread ADD: opcode 0010 is add-immediate by design, and the program added an immediate of zero.</li>
-<li>The testbench released reset exactly on a rising clock edge, a race that can skip the first instruction.</li>
-<li>Synthesis inferred three latches: one in the control unit and two in the register file.</li>
-<li>My report said the test program exercised every implemented opcode, but AND and the shifts never ran.</li>
-</ul>
-</div>
-</section>
-
-<section>
-<h2>The revised version</h2>
-<div class="prose">
-<ul>
-<li>Every documented instruction is decoded, plus new shift-left and shift-right instructions. An unknown opcode is treated as a no-op instead of hanging the processor.</li>
-<li>No latches: every control output has a default, and the register file's read ports are a plain multiplexer.</li>
-<li>A self-checking testbench runs a 15-instruction program against a reference model and checks the fetched instruction and all four registers after every instruction. It fails if any opcode never runs or if the control unit hangs.</li>
-<li>GitHub Actions runs the testbench on every push.</li>
-</ul>
-</div>
-<div class="table-wrap"><table class="data">
-<caption class="muted" style="text-align:left;padding-bottom:10px">Bugs deliberately put into the ALU one at a time, and whether each test noticed.</caption>
-<thead><tr><th scope="col">Injected bug</th><th scope="col">Original test</th><th scope="col">New testbench</th></tr></thead>
-<tbody>
-<tr><td>ADD computes OR</td><td class="">Missed</td><td class="yes">Caught</td></tr>
-<tr><td>ADD computes XOR</td><td class="">Missed</td><td class="yes">Caught</td></tr>
-<tr><td>SUB swaps its operands</td><td class="yes">Caught</td><td class="yes">Caught</td></tr>
-<tr><td>AND computes OR</td><td class="">Missed</td><td class="yes">Caught</td></tr>
-<tr><td>OR computes XOR</td><td class="">Missed</td><td class="yes">Caught</td></tr>
-<tr><td>Shift left goes right</td><td class="">Missed</td><td class="yes">Caught</td></tr>
-<tr><td>Shift right goes left</td><td class="">Missed</td><td class="yes">Caught</td></tr>
-<tr><td>MOV passes A instead of B</td><td class="yes">Caught</td><td class="yes">Caught</td></tr>
-</tbody></table></div>
-<figure class="fig ">
-  <div class="frame scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 978 274" class="wave" role="img"><title>Simulation of the revised RISC16 processor running its test program: control state, program counter, instruction register and the four registers</title>
+<header class="chip"><a class="chip-name" href="../">Kartike Sharan</a><nav aria-label="Main"><a href="../#projects" data-nav="projects" aria-current=page>Projects</a><a href="../#experience" data-nav="experience">Experience</a><a href="../reports.html" data-nav="reports">Reports</a><a href="../#contact" data-nav="contact">Contact</a></nav></header>
+<div class="banner"><canvas data-art="cpu" data-at=".85 .5" aria-hidden="true"></canvas><div class="banner-in"><h1>RISC16 processor</h1><p class="lead">A 16-bit processor in Verilog from my semester in Chengdu, then a review that found seven problems and a revised version that fixes them.</p></div></div>
+<main id="main" class="sheet doc"><dl class="facts"><div><dt>Course</dt><dd>Digital Logic Design, UESTC, 2026</dd></div><div><dt>Instructions</dt><dd>16 bits: opcode, two registers, 8-bit immediate</dd></div><div><dt>Tools</dt><dd>Verilog, Vivado, FPGA board</dd></div><div><dt>Review</dt><dd>November 2026, with help from an AI assistant</dd></div><div><dt>Result</dt><dd>The new testbench catches 8 of 8 injected bugs. The original caught 2</dd></div></dl>
+<section><h2>Step through it</h2><div class="lab" data-lab="cpu"><p>The simulator needs JavaScript. The design and its test program are on GitHub.</p></div></section>
+<section><h2>The design</h2><div class="side"><div class="prose"><p>The processor has four 16-bit registers and a datapath made of a register file, an operand multiplexer, a seven-operation ALU and a program counter. A control unit steps each instruction through Fetch, Decode, Execute and Write back, and a handshake from the ALU holds Execute until the result is ready.</p><p>The course supplied the module framework and, from Lab 4 on, a completed control unit. My parts of the submitted design were the ALU’s operations, the AND and OR branches of the control unit, the system testbench, an 11-instruction test program and the report. I simulated it in Vivado and ran its modules on an FPGA board.</p></div><figure class="fig"><img src="../assets/img/cpu-rtl-datapath.webp" alt="Vivado schematic of the processor datapath" width="1274" height="956" loading="lazy" decoding="async"><figcaption>The datapath as Vivado elaborated it, from the submitted version.</figcaption></figure></div><div class="prose"><p>The drawing at the top of this page is the submitted design placed and routed for a small Lattice iCE40 FPGA with open-source tools. It takes 413 look-up tables and 157 flip-flops.</p></div></section>
+<section><h2>Reviewing it after the course</h2><div class="prose"><p>In November 2026, with help from an AI assistant, I rebuilt the submitted design from my report, simulated it again and went through it line by line. It reproduced my report’s results exactly, and it also had problems.</p>
+<ul><li>The test program couldn’t catch ALU bugs. Most operands were zero, AND never ran and results were checked by eye.</li><li>Three instructions in the course’s own instruction set had no decode case, so the control unit got stuck in Decode.</li><li>No instruction selected the two shift operations, so only five of the ALU’s seven could be used.</li><li>My report misread ADD. Opcode 0010 adds an immediate by design, and the program added zero.</li><li>The testbench released reset exactly on a rising clock edge, a race that can skip the first instruction.</li><li>Synthesis inferred three latches: one in the control unit and two in the register file.</li><li>My report said the test program exercised every opcode, but AND and the shifts never ran.</li></ul></div></section>
+<section><h2>The revised version</h2><div class="prose"><ul><li>Every documented instruction is decoded, and there are new shift-left and shift-right instructions. An unknown opcode does nothing instead of hanging the processor.</li><li>There are no latches. Every control output has a default, and the register file’s read ports are a plain multiplexer.</li><li>A self-checking testbench runs the program against a reference model and checks the fetched instruction and all four registers after every step. It fails if any opcode never runs or the control unit hangs.</li><li>GitHub Actions runs the testbench on every push.</li></ul></div><div class="table-wrap"><table class="data"><caption>Bugs put into the ALU on purpose, one at a time, and whether each test noticed.</caption><thead><tr><th scope="col">Injected bug</th><th scope="col">Original test</th><th scope="col">New testbench</th></tr></thead><tbody><tr><td>ADD computes OR</td><td>Missed</td><td class="hot">Caught</td></tr><tr><td>ADD computes XOR</td><td>Missed</td><td class="hot">Caught</td></tr><tr><td>SUB swaps its operands</td><td class="hot">Caught</td><td class="hot">Caught</td></tr><tr><td>AND computes OR</td><td>Missed</td><td class="hot">Caught</td></tr><tr><td>OR computes XOR</td><td>Missed</td><td class="hot">Caught</td></tr><tr><td>Shift left goes right</td><td>Missed</td><td class="hot">Caught</td></tr><tr><td>Shift right goes left</td><td>Missed</td><td class="hot">Caught</td></tr><tr><td>MOV passes A instead of B</td><td class="hot">Caught</td><td class="hot">Caught</td></tr></tbody></table></div><figure class="fig diagram"><div class="scroll" tabindex="0" role="group" aria-label="Waveform"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 978 274" class="wave" role="img"><title>Simulation of the revised RISC16 processor running its test program: control state, program counter, instruction register and the four registers</title>
 <line class="wv-grid" x1="70.2" y1="4" x2="70.2" y2="250"/>
 <line class="wv-grid" x1="132.8" y1="4" x2="132.8" y2="250"/>
 <line class="wv-grid" x1="195.2" y1="4" x2="195.2" y2="250"/>
@@ -343,42 +277,11 @@
 <text class="wv-axis" x="695.2" y="266" text-anchor="middle">500 ns</text>
 <text class="wv-axis" x="820.2" y="266" text-anchor="middle">600 ns</text>
 <text class="wv-axis" x="945.2" y="266" text-anchor="middle">700 ns</text>
-</svg></div>
-  <figcaption><b>Figure 2.</b> The revised processor running its test program: F, D, E and W are the Fetch, Decode, Execute and Write back states. On a narrow screen, scroll sideways.</figcaption>
-</figure>
-</section>
+</svg></div><figcaption>The revised processor running its test program. F, D, E and W are the Fetch, Decode, Execute and Write back states.</figcaption></figure></section>
 
-<div class="links">
-  <a class="pad-link" href="https://github.com/KartikeSharan/engineering-projects/tree/main/risc16-cpu">Code and review on GitHub</a>
-</div>
-</article>
-<nav class="pager" aria-label="More projects"><a href="drone-kit.html" rel="prev"><span>Previous</span>Educational drone kit</a><a href="line-following-robot.html" rel="next" style="text-align:right"><span>Next</span>Line-following robot</a></nav>
-</main>
-<footer class="foot">
-  <div class="wrap">
-    <div>
-      <h2>Get in touch</h2>
-      <p class="muted">The quickest way to reach me is email. I'm free for an internship across summer 2027.</p>
-      <div class="connector">
-  
-  <a class="pad-link" href="mailto:&#75;&#97;&#114;&#116;&#105;&#107;&#101;&#83;&#104;&#97;&#114;&#97;&#110;&#48;&#55;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">Email</a>
-  <a class="pad-link" href="https://www.linkedin.com/in/kartike-sharan/" rel="me">LinkedIn</a>
-  <a class="pad-link" href="https://github.com/KartikeSharan" rel="me">GitHub</a>
-</div>
-      <small>Rev 2026.11. Board renders are made from my Gerber files. Hosted on GitHub Pages.</small>
-    </div>
-    <fieldset class="mask-picker">
-      <legend>Solder mask colour</legend>
-      <div class="swatches">
-      <button type="button" data-mask="green" style="--sw:#123f2a" aria-pressed="true"><span class="label">Green</span></button>
-      <button type="button" data-mask="black" style="--sw:#1b1c1e" aria-pressed="false"><span class="label">Matte black</span></button>
-      <button type="button" data-mask="blue" style="--sw:#0f2f5c" aria-pressed="false"><span class="label">Blue</span></button>
-      <button type="button" data-mask="purple" style="--sw:#3a1d5c" aria-pressed="false"><span class="label">Purple</span></button>
-      <button type="button" data-mask="white" style="--sw:#f3f3ee" aria-pressed="false"><span class="label">White</span></button>
-      </div>
-    </fieldset>
-  </div>
-</footer>
-<script src="../assets/js/site.js" defer></script>
+<p class="pads" style="margin-top:44px"><a class="pad line" href="https://github.com/KartikeSharan/engineering-projects/tree/main/risc16-cpu">Code and review on GitHub</a><a class="pad line" href="../assets/reports/cpu-design.pdf">CPU design lab report (PDF)</a></p></main>
+<nav class="ends" aria-label="More projects"><a href="drone-kit.html"><span>Previous</span>Educational drone kit</a><a href="semiconductor-devices.html"><span>Next</span>Simulating semiconductor devices</a></nav>
+<footer class="foot cover-foot"><div class="foot-in"><div><p>Questions about anything here? <a href="mailto:&#75;&#97;&#114;&#116;&#105;&#107;&#101;&#83;&#104;&#97;&#114;&#97;&#110;&#48;&#55;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">Email me</a>.</p><p>Set in Routed Gothic and Atkinson Hyperlegible. Last updated December 2026.</p></div><fieldset class="masks"><legend>Solder mask colour</legend><div><button type="button" data-mask="green" style="--sw:#0f4a39" aria-pressed="false" aria-label="Green" title="Green"></button><button type="button" data-mask="black" style="--sw:#22262a" aria-pressed="false" aria-label="Black" title="Black"></button><button type="button" data-mask="blue" style="--sw:#123b7c" aria-pressed="false" aria-label="Blue" title="Blue"></button><button type="button" data-mask="purple" style="--sw:#452472" aria-pressed="false" aria-label="Purple" title="Purple"></button><button type="button" data-mask="red" style="--sw:#881a21" aria-pressed="false" aria-label="Red" title="Red"></button></div></fieldset></div></footer>
+<script type="module" src="../assets/js/pages.js?v=20261225"></script>
 </body>
 </html>

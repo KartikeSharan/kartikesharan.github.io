@@ -4,53 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cold-chain transport logger: Kartike Sharan</title>
-<meta name="description" content="An STM32 logger that watches temperature and knocks during transport and raises an alarm when either goes out of range. A pair project for Embedded Processors at UESTC.">
+<meta name="description" content="An STM32 logger that watches temperature and knocks while a package is moving, and sounds an alarm when either goes out of range.">
 <meta name="author" content="Kartike Sharan">
-<meta name="theme-color" content="#123f2a">
+<meta name="theme-color" content="#0a3a2d">
 <link rel="canonical" href="https://kartikesharan.github.io/projects/cold-chain-logger.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cold-chain transport logger: Kartike Sharan">
-<meta property="og:description" content="An STM32 logger that watches temperature and knocks during transport and raises an alarm when either goes out of range. A pair project for Embedded Processors at UESTC.">
+<meta property="og:description" content="An STM32 logger that watches temperature and knocks while a package is moving, and sounds an alarm when either goes out of range.">
 <meta property="og:url" content="https://kartikesharan.github.io/projects/cold-chain-logger.html">
-<meta property="og:image" content="https://kartikesharan.github.io/assets/img/og.png">
+<meta property="og:image" content="https://kartikesharan.github.io/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/b612-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css">
-<script>try{var m=localStorage.getItem('mask');if(m&&m!=='green')document.documentElement.setAttribute('data-mask',m);}catch(e){}</script>
+<link rel="preload" href="../assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/routed-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=20261225">
+<script>try{var m=localStorage.getItem('mask');if(/^(black|blue|purple|red)$/.test(m))document.documentElement.setAttribute('data-mask',m)}catch(e){}</script>
 </head>
-<body>
+<body class="">
 <a class="skip" href="#main">Skip to content</a>
-<header class="topbar">
-  <div class="wrap">
-    <a class="home" href="../index.html">Kartike Sharan</a>
-    <nav aria-label="Site"><a href="../index.html#projects">All projects</a></nav>
-  </div>
-</header>
-<main id="main" class="wrap">
-<div class="doc-head">
-  <span class="ref">U5</span>
-  <h1>Cold-chain transport logger</h1>
-  <p class="summary">An STM32 logger that watches temperature and knocks during transport and raises an alarm when either goes out of range. A pair project for Embedded Processors at UESTC.</p>
-  <dl class="facts">
-  <div><dt>Team</dt><dd>Pair project with Elyas Omar</dd></div>
-  <div><dt>Board</dt><dd>NUCLEO-L432KC (STM32L432KC, Arm Cortex-M4F)</dd></div>
-  <div><dt>Sensors</dt><dd>TMP102 temperature (I2C), ADXL345 accelerometer (SPI)</dd></div>
-  <div><dt>Tools</dt><dd>C++, Mbed OS 6, Keil Studio</dd></div>
-  <div><dt>Module mark</dt><dd>Embedded Processors: 82%</dd></div>
-  </dl>
-</div>
-<article class="doc">
-
-<section>
-<h2>How it works</h2>
-<div class="prose">
-<p>Medicines and vaccines have to stay within a temperature range in transit, and a dropped box can damage them too. The logger sits idle until a button press starts a journey. It then reads both sensors every two seconds, sleeping in between, and logs every event. If the temperature leaves its range or the accelerometer sees a shock, it switches to an alert state: the red LED comes on and a 2 kHz tone beeps. Three good temperature readings in a row return it to normal, and a second button press ends the journey and prints the full event log over serial.</p>
-<p>The design follows the WHO's 2 to 8 °C cold-chain range for vaccines and a 2 g shock limit. The build we submitted has its limits set to 20 to 30 °C and 1.2 g.</p>
-</div>
-<figure class="fig chart">
-  <div class="frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 270" role="img"><title>State diagram of the cold-chain logger: idle, transport and alert</title>
+<header class="chip"><a class="chip-name" href="../">Kartike Sharan</a><nav aria-label="Main"><a href="../#projects" data-nav="projects" aria-current=page>Projects</a><a href="../#experience" data-nav="experience">Experience</a><a href="../reports.html" data-nav="reports">Reports</a><a href="../#contact" data-nav="contact">Contact</a></nav></header>
+<div class="banner"><canvas data-art="logger" data-at=".85 .5" aria-hidden="true"></canvas><div class="banner-in"><h1>Cold-chain transport logger</h1><p class="lead">An STM32 logger that watches temperature and knocks while a package is moving, and sounds an alarm when either goes out of range.</p></div></div>
+<main id="main" class="sheet doc"><dl class="facts"><div><dt>Team</dt><dd>Pair project with Elyas Omar</dd></div><div><dt>Course</dt><dd>Embedded Processors, UESTC, 2026: 82%</dd></div><div><dt>Board</dt><dd>NUCLEO-L432KC (Arm Cortex-M4F)</dd></div><div><dt>Sensors</dt><dd>TMP102 on I2C, ADXL345 on SPI</dd></div><div><dt>Tools</dt><dd>C++, Mbed OS 6, Keil Studio</dd></div></dl>
+<section><h2>How it works</h2><div class="side"><div class="prose"><p>Medicines and vaccines have to stay within a temperature range in transit, and a dropped box can damage them too. The logger sits idle until a button press starts a journey. It then reads both sensors every two seconds, sleeping in between, and logs every event.</p><p>If the temperature leaves its range or the accelerometer feels a shock, the red LED comes on and a 2 kHz tone beeps. Three good temperature readings in a row return it to normal. A second button press ends the journey and prints the full log.</p><p>The design follows the World Health Organization’s 2 to 8 °C range for vaccines and a 2 g shock limit. The build we submitted has its limits set to 20 to 30 °C and 1.2 g.</p></div><figure class="fig"><img src="../assets/img/logger-demo.webp" alt="The logger on a breadboard, connected to a laptop showing its serial output" width="960" height="424" loading="lazy" decoding="async"><figcaption>The breadboard build during our demonstration, with the event log on the laptop.</figcaption></figure></div><figure class="fig diagram"><div class="scroll" tabindex="0" role="group" aria-label="Diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 270" role="img"><title>State diagram of the cold-chain logger: idle, transport and alert</title>
 <defs><marker id="ls-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="bd-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="bd-box" x="20" y="90" width="140" height="64" rx="6"/>
 <text class="bd-text" x="90" y="120" text-anchor="middle">Idle</text>
@@ -76,11 +51,7 @@
 <text class="bd-small" x="350" y="244" text-anchor="middle">button: stop, print event log</text>
 <path class="bd-line thin" d="M90,30 V86" marker-end="url(#ls-arr)"/>
 <text class="bd-small" x="100" y="40">power on</text>
-</svg></div>
-  <figcaption><b>Figure 1.</b> The logger's three states and what moves it between them.</figcaption>
-</figure>
-<figure class="fig chart">
-  <div class="frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" role="img"><title>Block diagram of the cold-chain logger hardware</title>
+</svg></div><figcaption>The three states and what moves the logger between them.</figcaption></figure><figure class="fig diagram"><div class="scroll" tabindex="0" role="group" aria-label="Diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" role="img"><title>Block diagram of the cold-chain logger hardware</title>
 <defs><marker id="lb-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="bd-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="bd-chip" x="250" y="80" width="200" height="140" rx="6"/>
 <text class="bd-text" x="350" y="140" text-anchor="middle">NUCLEO-L432KC</text>
@@ -110,61 +81,14 @@
 <path class="bd-line" d="M450,170 H485 V185 H516" marker-end="url(#lb-arr)"/>
 <text class="bd-small" x="462" y="200">PWM</text>
 <path class="bd-line" d="M450,205 H470 V255 H516" marker-end="url(#lb-arr)"/>
-<text class="bd-small" x="476" y="250">event log</text>
-</svg></div>
-  <figcaption><b>Figure 2.</b> Hardware: two sensors on separate buses, with the button on an interrupt and the buzzer on PWM.</figcaption>
-</figure>
-<figure class="fig ">
-  <div class="frame"><img src="../assets/img/logger-demo.webp" alt="The logger built on a breadboard, connected to a laptop showing its serial output" loading="lazy"></div>
-  <figcaption><b>Figure 3.</b> The breadboard build during our demonstration, with the event log on the laptop.</figcaption>
-</figure>
-</section>
+<text class="bd-small" x="474" y="268" text-anchor="middle">event log</text>
+</svg></div><figcaption>Two sensors on separate buses, the button on an interrupt and the buzzer on PWM.</figcaption></figure></section>
+<section><h2>A fault worth remembering</h2><div class="prose"><p>Partway through, both sensors stopped responding at once. I tested each one on its own, which pointed to the board instead of our code. On the NUCLEO-L432KC, two solder bridges join a pair of the pins we were using for SPI to the I2C pins. Moving SPI to free pins fixed it.</p></div></section>
+<section><h2>Code structure</h2><div class="prose"><p>The code is split into modules, each with its own header: the main state machine, a driver for each sensor, and the event log. The button only sets a flag inside its interrupt, and the main loop does the work, because printing and sleeping aren’t safe inside an interrupt handler.</p></div></section>
 
-<section>
-<h2>A fault worth remembering</h2>
-<div class="prose">
-<p>Partway through, both sensors stopped responding at once. I tested each one on its own, which pointed to the board rather than our code: on the NUCLEO-L432KC, solder bridges SB16 and SB18 join two of the pins we were using for SPI to the I2C pins. Moving the SPI bus to free pins fixed it.</p>
-</div>
-</section>
-
-<section>
-<h2>Code structure</h2>
-<div class="prose">
-<p>The code is split into modules, each with its own header: the main state machine, a driver for each sensor, and the event log. The button only sets a flag inside its interrupt, and the main loop does the work, because printing and sleeping aren't safe inside an interrupt handler.</p>
-</div>
-</section>
-
-<div class="links">
-  <a class="pad-link" href="https://github.com/KartikeSharan/engineering-projects/tree/main/stm32-embedded/cold-chain-logger">Code on GitHub</a>
-</div>
-</article>
-<nav class="pager" aria-label="More projects"><a href="line-following-robot.html" rel="prev"><span>Previous</span>Line-following robot</a><a href="heart-rate-monitor.html" rel="next" style="text-align:right"><span>Next</span>Heart rate monitor</a></nav>
-</main>
-<footer class="foot">
-  <div class="wrap">
-    <div>
-      <h2>Get in touch</h2>
-      <p class="muted">The quickest way to reach me is email. I'm free for an internship across summer 2027.</p>
-      <div class="connector">
-  
-  <a class="pad-link" href="mailto:&#75;&#97;&#114;&#116;&#105;&#107;&#101;&#83;&#104;&#97;&#114;&#97;&#110;&#48;&#55;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">Email</a>
-  <a class="pad-link" href="https://www.linkedin.com/in/kartike-sharan/" rel="me">LinkedIn</a>
-  <a class="pad-link" href="https://github.com/KartikeSharan" rel="me">GitHub</a>
-</div>
-      <small>Rev 2026.11. Board renders are made from my Gerber files. Hosted on GitHub Pages.</small>
-    </div>
-    <fieldset class="mask-picker">
-      <legend>Solder mask colour</legend>
-      <div class="swatches">
-      <button type="button" data-mask="green" style="--sw:#123f2a" aria-pressed="true"><span class="label">Green</span></button>
-      <button type="button" data-mask="black" style="--sw:#1b1c1e" aria-pressed="false"><span class="label">Matte black</span></button>
-      <button type="button" data-mask="blue" style="--sw:#0f2f5c" aria-pressed="false"><span class="label">Blue</span></button>
-      <button type="button" data-mask="purple" style="--sw:#3a1d5c" aria-pressed="false"><span class="label">Purple</span></button>
-      <button type="button" data-mask="white" style="--sw:#f3f3ee" aria-pressed="false"><span class="label">White</span></button>
-      </div>
-    </fieldset>
-  </div>
-</footer>
-<script src="../assets/js/site.js" defer></script>
+<p class="pads" style="margin-top:44px"><a class="pad line" href="https://github.com/KartikeSharan/engineering-projects/tree/main/stm32-embedded/cold-chain-logger">Code on GitHub</a></p></main>
+<nav class="ends" aria-label="More projects"><a href="uas-aircraft.html"><span>Previous</span>An aircraft for the UAS Challenge</a><a href="amplifiers.html"><span>Next</span>Amplifiers, simulated and built</a></nav>
+<footer class="foot cover-foot"><div class="foot-in"><div><p>Questions about anything here? <a href="mailto:&#75;&#97;&#114;&#116;&#105;&#107;&#101;&#83;&#104;&#97;&#114;&#97;&#110;&#48;&#55;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">Email me</a>.</p><p>Set in Routed Gothic and Atkinson Hyperlegible. Last updated December 2026.</p></div><fieldset class="masks"><legend>Solder mask colour</legend><div><button type="button" data-mask="green" style="--sw:#0f4a39" aria-pressed="false" aria-label="Green" title="Green"></button><button type="button" data-mask="black" style="--sw:#22262a" aria-pressed="false" aria-label="Black" title="Black"></button><button type="button" data-mask="blue" style="--sw:#123b7c" aria-pressed="false" aria-label="Blue" title="Blue"></button><button type="button" data-mask="purple" style="--sw:#452472" aria-pressed="false" aria-label="Purple" title="Purple"></button><button type="button" data-mask="red" style="--sw:#881a21" aria-pressed="false" aria-label="Red" title="Red"></button></div></fieldset></div></footer>
+<script type="module" src="../assets/js/pages.js?v=20261225"></script>
 </body>
 </html>

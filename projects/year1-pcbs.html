@@ -3,129 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Year 1 and 2 circuit boards: Kartike Sharan</title>
-<meta name="description" content="An electronic dice and a logic board, designed in OrCAD Capture and Allegro, then built and tested by hand, and a Year 2 op-amp filter board.">
+<title>First circuit boards: Kartike Sharan</title>
+<meta name="description" content="An electronic dice and a logic board, designed, built and tested by hand in Year 1, and an op-amp filter board from Year 2.">
 <meta name="author" content="Kartike Sharan">
-<meta name="theme-color" content="#123f2a">
+<meta name="theme-color" content="#0a3a2d">
 <link rel="canonical" href="https://kartikesharan.github.io/projects/year1-pcbs.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Year 1 and 2 circuit boards: Kartike Sharan">
-<meta property="og:description" content="An electronic dice and a logic board, designed in OrCAD Capture and Allegro, then built and tested by hand, and a Year 2 op-amp filter board.">
+<meta property="og:title" content="First circuit boards: Kartike Sharan">
+<meta property="og:description" content="An electronic dice and a logic board, designed, built and tested by hand in Year 1, and an op-amp filter board from Year 2.">
 <meta property="og:url" content="https://kartikesharan.github.io/projects/year1-pcbs.html">
-<meta property="og:image" content="https://kartikesharan.github.io/assets/img/og.png">
+<meta property="og:image" content="https://kartikesharan.github.io/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/b612-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css">
-<script>try{var m=localStorage.getItem('mask');if(m&&m!=='green')document.documentElement.setAttribute('data-mask',m);}catch(e){}</script>
+<link rel="preload" href="../assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/routed-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=20261225">
+<script>try{var m=localStorage.getItem('mask');if(/^(black|blue|purple|red)$/.test(m))document.documentElement.setAttribute('data-mask',m)}catch(e){}</script>
 </head>
-<body>
+<body class="">
 <a class="skip" href="#main">Skip to content</a>
-<header class="topbar">
-  <div class="wrap">
-    <a class="home" href="../index.html">Kartike Sharan</a>
-    <nav aria-label="Site"><a href="../index.html#projects">All projects</a></nav>
-  </div>
-</header>
-<main id="main" class="wrap">
-<div class="doc-head">
-  <span class="ref">R6</span>
-  <h1>Year 1 and 2 circuit boards</h1>
-  <p class="summary">An electronic dice and a logic board, designed in OrCAD Capture and Allegro, then built and tested by hand, and a Year 2 op-amp filter board.</p>
-  <dl class="facts">
-  <div><dt>Course</dt><dd>Engineering Skills 1 (2024) and Electronic Design Project 2 (2025), University of Glasgow</dd></div>
-  <div><dt>Tools</dt><dd>OrCAD Capture, Allegro PCB Editor, bench supply, multimeter, soldering</dd></div>
-  </dl>
-</div>
-<article class="doc">
+<header class="chip"><a class="chip-name" href="../">Kartike Sharan</a><nav aria-label="Main"><a href="../#projects" data-nav="projects" aria-current=page>Projects</a><a href="../#experience" data-nav="experience">Experience</a><a href="../reports.html" data-nav="reports">Reports</a><a href="../#contact" data-nav="contact">Contact</a></nav></header>
+<div class="banner"><canvas data-art="dice" data-at=".85 .5" aria-hidden="true"></canvas><div class="banner-in"><h1>First circuit boards</h1><p class="lead">An electronic dice and a logic board, designed, built and tested by hand in Year 1, and an op-amp filter board from Year 2.</p></div></div>
+<main id="main" class="sheet doc"><dl class="facts"><div><dt>Courses</dt><dd>Engineering Skills 1 (2024) and Electronic Design Project 2 (2025), Glasgow</dd></div><div><dt>Tools</dt><dd>OrCAD Capture, Allegro, bench supply, multimeter, soldering iron</dd></div></dl>
+<section><h2>Electronic dice</h2><div class="prose"><p>I designed the circuit, drew it in OrCAD Capture, laid out a double-sided board in Allegro, then built and tested it myself. A 74HC132 and a 74HC175 light seven LEDs in the pattern of a dice. Testing for shorts and open circuits found some diodes the wrong way round, which I corrected.</p></div><div class="figs"><figure class="fig dark"><img src="../assets/img/dice-copper-top.webp" alt="Top copper of the dice board: chip and LED pads joined by tracks, with copper filling the rest" width="1400" height="706" loading="lazy" decoding="async"><figcaption>Top copper.</figcaption></figure><figure class="fig dark"><img src="../assets/img/dice-copper-bottom.webp" alt="Bottom copper of the dice board, with Kartike_S written in it" width="1400" height="706" loading="lazy" decoding="async"><figcaption>Bottom copper, seen through the board, with my name in the corner.</figcaption></figure></div><figure class="fig"><img src="../assets/img/dice-schematic.webp" alt="Schematic of the electronic dice" width="1600" height="1157" loading="lazy" decoding="async"><figcaption>The schematic. The button lets pulses from an oscillator into three flip-flops, which step through six states, one for each face.</figcaption></figure></section>
+<section><h2>Logic board</h2><div class="prose"><p>A 22-part board with Schmitt inverters, a shift register, exclusive-OR gates, seven LEDs and a regulator. After testing the first board I moved more of the connections to the bottom layer to make it simpler.</p></div><div class="figs"><figure class="fig dark"><img src="../assets/img/logic-copper-top.webp" alt="Top copper of the logic board, with few tracks" width="1400" height="666" loading="lazy" decoding="async"><figcaption>Top copper.</figcaption></figure><figure class="fig dark"><img src="../assets/img/logic-copper-bottom.webp" alt="Bottom copper of the logic board, with most of the tracks" width="1400" height="713" loading="lazy" decoding="async"><figcaption>Bottom copper, which carries most of the tracks.</figcaption></figure></div><figure class="fig"><img src="../assets/img/logic-board-schematic.webp" alt="Schematic of the logic board" width="1600" height="1178" loading="lazy" decoding="async"><figcaption>The schematic.</figcaption></figure></section>
+<section><h2>Op-amp filter</h2><div class="prose"><p>The first design lab of Electronic Design Project 2: a band-pass stage around an MCP6291 that passes roughly 0.5 to 8 Hz with a gain of about six, the range a pulse signal sits in. I drew the schematic, laid out the board and exported the artwork for the photomask.</p></div><div class="figs"><figure class="fig dark"><img src="../assets/img/dp2-copper.webp" alt="Copper of the amplifier board" width="1400" height="970" loading="lazy" decoding="async"><figcaption>The board’s pads and tracks.</figcaption></figure><figure class="fig"><img src="../assets/img/dp2-schematic.webp" alt="Schematic of the band-pass amplifier" width="1600" height="1003" loading="lazy" decoding="async"><figcaption>The schematic.</figcaption></figure></div></section>
 
-<section>
-<h2>Electronic dice</h2>
-<div class="prose">
-<p>I designed the circuit, drew the schematic in OrCAD Capture, laid out a double-sided board in Allegro, then built and tested it myself. It uses a 74HC132 quad Schmitt NAND and a 74HC175 quad D flip-flop to light seven LEDs. Testing with a bench supply and multimeter for shorts and open circuits found some diodes placed the wrong way round, which I corrected.</p>
-</div>
-<div class="fig-pair">
-<figure class="fig ">
-  <div class="frame paper"><img src="../assets/img/dice-schematic.webp" alt="Schematic of the electronic dice" loading="lazy"></div>
-  <figcaption><b>Figure 1.</b> Dice schematic.</figcaption>
-</figure>
-<figure class="fig ">
-  <div class="frame paper"><img src="../assets/img/dice-top-pcb.webp" alt="Top copper layout of the electronic dice board" loading="lazy"></div>
-  <figcaption><b>Figure 2.</b> Dice board, top layer.</figcaption>
-</figure>
-</div>
-</section>
-
-<section>
-<h2>Logic board</h2>
-<div class="prose">
-<p>A 22-part board with 74HC14 Schmitt inverters, a 74HC164 shift register, 74HC86 XOR gates, seven LEDs and an LM2931 regulator. After testing the first board I re-routed more of the IC connections onto the bottom layer to reduce the board's complexity.</p>
-</div>
-<div class="fig-pair">
-<figure class="fig ">
-  <div class="frame paper"><img src="../assets/img/logic-board-schematic.webp" alt="Schematic of the logic board" loading="lazy"></div>
-  <figcaption><b>Figure 3.</b> Logic board schematic.</figcaption>
-</figure>
-<figure class="fig ">
-  <div class="frame paper"><img src="../assets/img/logic-board-top-pcb.webp" alt="Top copper layout of the logic board" loading="lazy"></div>
-  <figcaption><b>Figure 4.</b> Logic board, top layer.</figcaption>
-</figure>
-</div>
-</section>
-
-<section>
-<h2>Year 2: op-amp filter board</h2>
-<div class="prose">
-<p>The first design lab of Electronic Design Project 2: an inverting amplifier on an MCP6291 op-amp, running from a single supply with a mid-rail reference made by two 1 kΩ resistors and 4.7 µF capacitors. The 1 µF and 330 kΩ input pair and the 2 MΩ and 10 nF feedback pair make it a band-pass stage, passing roughly 0.5 to 8 Hz with a gain of about six, the range a pulse signal sits in. I drew the schematic in OrCAD Capture, laid out the board in Allegro and exported the artwork films for the photomask.</p>
-</div>
-<div class="fig-pair">
-<figure class="fig ">
-  <div class="frame paper"><img src="../assets/img/dp2-schematic.webp" alt="Schematic of the MCP6291 band-pass amplifier" loading="lazy"></div>
-  <figcaption><b>Figure 5.</b> Design lab schematic.</figcaption>
-</figure>
-<figure class="fig ">
-  <div class="frame paper"><img src="../assets/img/dp2-pcb.webp" alt="Allegro layout of the amplifier board" loading="lazy"></div>
-  <figcaption><b>Figure 6.</b> The board in Allegro.</figcaption>
-</figure>
-</div>
-<figure class="fig narrow">
-  <div class="frame paper"><img src="../assets/img/dp2-art-bottom.webp" alt="Bottom-layer artwork film of the amplifier board" loading="lazy"></div>
-  <figcaption><b>Figure 7.</b> Bottom artwork film, as sent for the photomask.</figcaption>
-</figure>
-</section>
-
-<div class="links">
-  <a class="pad-link" href="https://github.com/KartikeSharan/engineering-projects/tree/main/year1-pcb-design">Design files on GitHub</a>
-</div>
-</article>
-<nav class="pager" aria-label="More projects"><a href="ring-counter.html" rel="prev"><span>Previous</span>Ring counter on a MAX 10 FPGA</a><a href="../index.html#projects"><span>Back to</span>All projects</a></nav>
-</main>
-<footer class="foot">
-  <div class="wrap">
-    <div>
-      <h2>Get in touch</h2>
-      <p class="muted">The quickest way to reach me is email. I'm free for an internship across summer 2027.</p>
-      <div class="connector">
-  
-  <a class="pad-link" href="mailto:&#75;&#97;&#114;&#116;&#105;&#107;&#101;&#83;&#104;&#97;&#114;&#97;&#110;&#48;&#55;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">Email</a>
-  <a class="pad-link" href="https://www.linkedin.com/in/kartike-sharan/" rel="me">LinkedIn</a>
-  <a class="pad-link" href="https://github.com/KartikeSharan" rel="me">GitHub</a>
-</div>
-      <small>Rev 2026.11. Board renders are made from my Gerber files. Hosted on GitHub Pages.</small>
-    </div>
-    <fieldset class="mask-picker">
-      <legend>Solder mask colour</legend>
-      <div class="swatches">
-      <button type="button" data-mask="green" style="--sw:#123f2a" aria-pressed="true"><span class="label">Green</span></button>
-      <button type="button" data-mask="black" style="--sw:#1b1c1e" aria-pressed="false"><span class="label">Matte black</span></button>
-      <button type="button" data-mask="blue" style="--sw:#0f2f5c" aria-pressed="false"><span class="label">Blue</span></button>
-      <button type="button" data-mask="purple" style="--sw:#3a1d5c" aria-pressed="false"><span class="label">Purple</span></button>
-      <button type="button" data-mask="white" style="--sw:#f3f3ee" aria-pressed="false"><span class="label">White</span></button>
-      </div>
-    </fieldset>
-  </div>
-</footer>
-<script src="../assets/js/site.js" defer></script>
+<p class="pads" style="margin-top:44px"><a class="pad line" href="https://github.com/KartikeSharan/engineering-projects/tree/main/year1-pcb-design">Design files on GitHub</a></p></main>
+<nav class="ends" aria-label="More projects"><a href="ring-counter.html"><span>Previous</span>Ring counter on an FPGA</a><a href="flight-controller.html"><span>Next</span>Drone flight controller</a></nav>
+<footer class="foot cover-foot"><div class="foot-in"><div><p>Questions about anything here? <a href="mailto:&#75;&#97;&#114;&#116;&#105;&#107;&#101;&#83;&#104;&#97;&#114;&#97;&#110;&#48;&#55;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">Email me</a>.</p><p>Set in Routed Gothic and Atkinson Hyperlegible. Last updated December 2026.</p></div><fieldset class="masks"><legend>Solder mask colour</legend><div><button type="button" data-mask="green" style="--sw:#0f4a39" aria-pressed="false" aria-label="Green" title="Green"></button><button type="button" data-mask="black" style="--sw:#22262a" aria-pressed="false" aria-label="Black" title="Black"></button><button type="button" data-mask="blue" style="--sw:#123b7c" aria-pressed="false" aria-label="Blue" title="Blue"></button><button type="button" data-mask="purple" style="--sw:#452472" aria-pressed="false" aria-label="Purple" title="Purple"></button><button type="button" data-mask="red" style="--sw:#881a21" aria-pressed="false" aria-label="Red" title="Red"></button></div></fieldset></div></footer>
+<script type="module" src="../assets/js/pages.js?v=20261225"></script>
 </body>
 </html>

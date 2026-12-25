@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amplifiers, simulated and built: Kartike Sharan</title>
+<meta name="description" content="Six analogue labs from Chengdu: three amplifiers in LTspice, then transistor, MOSFET and op-amp stages on a breadboard.">
+<meta name="author" content="Kartike Sharan">
+<meta name="theme-color" content="#0a3a2d">
+<link rel="canonical" href="https://kartikesharan.github.io/projects/amplifiers.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amplifiers, simulated and built: Kartike Sharan">
+<meta property="og:description" content="Six analogue labs from Chengdu: three amplifiers in LTspice, then transistor, MOSFET and op-amp stages on a breadboard.">
+<meta property="og:url" content="https://kartikesharan.github.io/projects/amplifiers.html">
+<meta property="og:image" content="https://kartikesharan.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/routed-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=20261225">
+<script>try{var m=localStorage.getItem('mask');if(/^(black|blue|purple|red)$/.test(m))document.documentElement.setAttribute('data-mask',m)}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="chip"><a class="chip-name" href="../">Kartike Sharan</a><nav aria-label="Main"><a href="../#projects" data-nav="projects" aria-current=page>Projects</a><a href="../#experience" data-nav="experience">Experience</a><a href="../reports.html" data-nav="reports">Reports</a><a href="../#contact" data-nav="contact">Contact</a></nav></header>
+<div class="banner"><canvas data-art="amps" data-at=".85 .5" aria-hidden="true"></canvas><div class="banner-in"><h1>Amplifiers, simulated and built</h1><p class="lead">Six analogue labs from Chengdu: three amplifiers in LTspice, then transistor, MOSFET and op-amp stages on a breadboard.</p></div></div>
+<main id="main" class="sheet doc"><dl class="facts"><div><dt>Course</dt><dd>Fundamentals of Analogue Circuits, UESTC, 2026</dd></div><div><dt>Tools</dt><dd>LTspice, breadboard, Rigol oscilloscope</dd></div><div><dt>Report</dt><dd>25 pages</dd></div></dl>
+<section><h2>On the bench</h2><div class="side"><div class="prose"><p>I biased a 2N2222 transistor at 1 mA by trimming a potentiometer in its base divider, then drove it with 10 mV at 1 kHz. The output came back 67.5 times larger and upside down, which is what a common-emitter stage should do. It works from 600 Hz up to 330 kHz.</p><p>The MOSFET version gave less gain, 11.3, but its input resistance was more than five times higher. The two op-amp circuits used the same pair of resistors, so their gains should have been 22 and 23. Both came out at 25, most likely from resistor tolerance and from reading such small signals off the screen.</p></div><figure class="fig dark"><img src="../assets/img/scope-bjt.webp" alt="Oscilloscope showing a small yellow input and a large inverted blue output" width="800" height="480" loading="lazy" decoding="async"><figcaption>The transistor stage. Yellow is the 10 mV input and blue is the output, upside down.</figcaption></figure></div><div class="table-wrap"><table class="data"><caption>Measured on the breadboard.</caption><thead><tr><th scope="col">Stage</th><th scope="col">Gain</th><th scope="col">Input resistance</th><th scope="col">Output resistance</th></tr></thead><tbody><tr><td>Common emitter, 2N2222</td><td>−67.5</td><td>4 kΩ</td><td>2.75 kΩ</td></tr><tr><td>Common source, NMOS</td><td>−11.3</td><td>22.6 kΩ</td><td>1.65 kΩ</td></tr><tr><td>Inverting op-amp</td><td>−25 (theory −22)</td><td></td><td></td></tr><tr><td>Non-inverting op-amp</td><td>25 (theory 23)</td><td></td><td></td></tr></tbody></table></div><div class="figs"><figure class="fig dark"><img src="../assets/img/scope-opamp-inv.webp" alt="Oscilloscope showing the inverting op-amp" width="1100" height="845" loading="lazy" decoding="async"><figcaption>The inverting op-amp.</figcaption></figure><figure class="fig dark"><img src="../assets/img/scope-opamp.webp" alt="Oscilloscope showing the non-inverting op-amp" width="1100" height="833" loading="lazy" decoding="async"><figcaption>The non-inverting op-amp.</figcaption></figure></div></section>
+<section><h2>What feedback buys you</h2><div class="prose"><p>In LTspice I measured one amplifier with and without negative feedback. Without it, doubling the input from 100 to 200 mV cut the gain almost in half, because the output was clipping. With feedback the gain was lower to start with, but it stayed put.</p></div><div class="table-wrap"><table class="data"><caption>Gain of the same amplifier in LTspice.</caption><thead><tr><th scope="col">Input</th><th scope="col">Without feedback</th><th scope="col">With feedback</th></tr></thead><tbody><tr><td>100 mV</td><td>100</td><td>44</td></tr><tr><td>200 mV</td><td>55</td><td>45</td></tr></tbody></table></div><div class="prose"><p>The other two simulations were a differential pair with a gain of 120 and a two-stage amplifier with a gain of 16.5. The pair rejected common signals perfectly, which only happens in a simulation where both transistors are identical.</p></div></section>
+
+<p class="pads" style="margin-top:44px"><a class="pad line" href="../assets/reports/analogue-circuits.pdf">Fundamentals of analogue circuits (PDF)</a></p></main>
+<nav class="ends" aria-label="More projects"><a href="cold-chain-logger.html"><span>Previous</span>Cold-chain transport logger</a><a href="line-following-robot.html"><span>Next</span>Line-following robot</a></nav>
+<footer class="foot cover-foot"><div class="foot-in"><div><p>Questions about anything here? <a href="mailto:&#75;&#97;&#114;&#116;&#105;&#107;&#101;&#83;&#104;&#97;&#114;&#97;&#110;&#48;&#55;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">Email me</a>.</p><p>Set in Routed Gothic and Atkinson Hyperlegible. Last updated December 2026.</p></div><fieldset class="masks"><legend>Solder mask colour</legend><div><button type="button" data-mask="green" style="--sw:#0f4a39" aria-pressed="false" aria-label="Green" title="Green"></button><button type="button" data-mask="black" style="--sw:#22262a" aria-pressed="false" aria-label="Black" title="Black"></button><button type="button" data-mask="blue" style="--sw:#123b7c" aria-pressed="false" aria-label="Blue" title="Blue"></button><button type="button" data-mask="purple" style="--sw:#452472" aria-pressed="false" aria-label="Purple" title="Purple"></button><button type="button" data-mask="red" style="--sw:#881a21" aria-pressed="false" aria-label="Red" title="Red"></button></div></fieldset></div></footer>
+<script type="module" src="../assets/js/pages.js?v=20261225"></script>
+</body>
+</html>

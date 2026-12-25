@@ -4,114 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Educational drone kit: Kartike Sharan</title>
-<meta name="description" content="A solder-free, modular drone kit that secondary-school pupils assemble and programme themselves. I proposed it for the society's schools outreach and designed its electronics.">
+<meta name="description" content="A drone that school pupils and first-year students can build and program themselves. I proposed it for the society’s outreach and designed the electronics.">
 <meta name="author" content="Kartike Sharan">
-<meta name="theme-color" content="#123f2a">
+<meta name="theme-color" content="#0a3a2d">
 <link rel="canonical" href="https://kartikesharan.github.io/projects/drone-kit.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Educational drone kit: Kartike Sharan">
-<meta property="og:description" content="A solder-free, modular drone kit that secondary-school pupils assemble and programme themselves. I proposed it for the society's schools outreach and designed its electronics.">
+<meta property="og:description" content="A drone that school pupils and first-year students can build and program themselves. I proposed it for the society’s outreach and designed the electronics.">
 <meta property="og:url" content="https://kartikesharan.github.io/projects/drone-kit.html">
-<meta property="og:image" content="https://kartikesharan.github.io/assets/img/og.png">
+<meta property="og:image" content="https://kartikesharan.github.io/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/b612-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css">
-<script>try{var m=localStorage.getItem('mask');if(m&&m!=='green')document.documentElement.setAttribute('data-mask',m);}catch(e){}</script>
+<link rel="preload" href="../assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/routed-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=20261225">
+<script>try{var m=localStorage.getItem('mask');if(/^(black|blue|purple|red)$/.test(m))document.documentElement.setAttribute('data-mask',m)}catch(e){}</script>
 </head>
-<body>
+<body class="">
 <a class="skip" href="#main">Skip to content</a>
-<header class="topbar">
-  <div class="wrap">
-    <a class="home" href="../index.html">Kartike Sharan</a>
-    <nav aria-label="Site"><a href="../index.html#projects">All projects</a></nav>
-  </div>
-</header>
-<main id="main" class="wrap">
-<div class="doc-head">
-  <span class="ref">U2</span>
-  <h1>Educational drone kit</h1>
-  <p class="summary">A solder-free, modular drone kit that secondary-school pupils assemble and programme themselves. I proposed it for the society's schools outreach and designed its electronics.</p>
-  <dl class="facts">
-  <div><dt>Role</dt><dd>Proposed the kit; designed the electronics</dd></div>
-  <div><dt>Where</dt><dd>Glasgow University Drones, as Head of Electronics</dd></div>
-  <div><dt>When</dt><dd>2025 to 2026</dd></div>
-  <div><dt>Board</dt><dd>Two layers, 70.6 × 70.6 mm</dd></div>
-  <div><dt>Main parts</dt><dd>ESP32-C3 module, ICM-42670-P IMU, two DRV8833 dual H-bridges, TPS63001 buck-boost, BQ24074 charger</dd></div>
-  <div><dt>Status</dt><dd>First boards fabricated; assembly and testing next</dd></div>
-  </dl>
-</div>
-<article class="doc">
+<header class="chip"><a class="chip-name" href="../">Kartike Sharan</a><nav aria-label="Main"><a href="../#projects" data-nav="projects" aria-current=page>Projects</a><a href="../#experience" data-nav="experience">Experience</a><a href="../reports.html" data-nav="reports">Reports</a><a href="../#contact" data-nav="contact">Contact</a></nav></header>
+<div class="banner"><canvas data-art="kit" data-at=".85 .5" aria-hidden="true"></canvas><div class="banner-in"><h1>Educational drone kit</h1><p class="lead">A drone that school pupils and first-year students can build and program themselves. I proposed it for the society’s outreach and designed the electronics.</p></div></div>
+<main id="main" class="sheet doc"><dl class="facts"><div><dt>My part</dt><dd>Proposed the kit and designed its electronics</dd></div><div><dt>Where</dt><dd>Glasgow University Drones, as Head of Electronics</dd></div><div><dt>When</dt><dd>2025 to now</dd></div><div><dt>Board</dt><dd>Two layers, 70.6 × 70.6 mm, revisions A and B</dd></div><div><dt>Main parts</dt><dd>ESP32-C3 module, ICM-42670-P, two DRV8833, TPS63001, BQ24074</dd></div><div><dt>Status</dt><dd>First boards made. Moving to a through-hole version</dd></div></dl>
+<section><h2>The board</h2><div class="prose"><p>One ESP32-C3 module runs everything: it reads the motion sensor and drives four small motors. The model below comes from the kit’s KiCad file.</p></div><div class="lab" data-lab="xray" data-board="dk" data-alt="The drone kit board pulled apart into layers. Drag to turn it."><figure class="fig narrow"><img src="../assets/img/devkit-top.webp" alt="Top side of the drone kit board, with the ESP32-C3 module at the top and motor connectors on both edges" width="1400" height="1400" loading="lazy" decoding="async"><figcaption>The top of the kit’s board, rendered from its Gerber files.</figcaption></figure></div></section>
+<section><h2>Design decisions</h2><div class="prose"><ul><li><strong>No soldering for pupils.</strong> The battery and motors plug in with JST connectors, and one USB-C socket handles power and programming.</li><li><strong>A steady 3.3 V rail.</strong> A TPS63001 buck-boost converter holds 3.3 V as the LiPo battery runs down. A BQ24074 charges the battery and picks the supply, so the electronics run from USB when it’s plugged in and from the battery when it isn’t.</li><li><strong>Four motors from two chips.</strong> Two DRV8833 dual H-bridges drive them.</li><li><strong>Sensors that fit the pins.</strong> I ruled out sensors whose interfaces the microcontroller’s free pins couldn’t support, and showed the team the evidence.</li><li><strong>Safe for a classroom.</strong> Low-voltage rechargeable batteries and propeller guards, with the principles of the BS EN 71 toy-safety standard considered.</li><li><strong>Fits the frame.</strong> I agreed the board’s size and the position of its parts with the mechanical team designing the chassis.</li></ul></div><figure class="fig"><a href="../assets/img/devkit-schematic.webp"><img src="../assets/img/devkit-schematic.webp" alt="Full schematic of the drone kit board" width="2400" height="1650" loading="lazy" decoding="async"></a><figcaption>The kit’s schematic, revision A. Select it to open the full-size image.</figcaption></figure></section>
+<section><h2>Running the project</h2><div class="prose"><p>The team compared parts against fixed criteria: compatibility, protocol, reliability, function, footprint and cost. I put together a budget of about £500 with a contingency, which was approved, and compared quotes from several PCB manufacturers. Once the design passed its checks I released the Gerbers and handed ordering to the team.</p><p>As Head of Electronics I lead three to five engineers, approve every schematic and layout before it’s released, and run KiCad workshops for members.</p></div></section>
+<section><h2>Where it is now</h2><div class="prose"><p>The first surface-mount boards were made but not populated, and the society keeps them as a teaching example. The kit is moving to through-hole parts, which we can get for free from the lab, and it’s now for our own first and second-year students as well as schools. It’s the society’s own project, and the University isn’t involved.</p></div></section>
 
-<section>
-<h2>Why a kit</h2>
-<div class="prose">
-<p>The society runs outreach with secondary schools. I proposed a drone that pupils could build and program themselves without a soldering iron, and that could be taken apart and reused by the next group. It's the society's own project; the University isn't involved.</p>
-</div>
-<figure class="fig narrow">
-  <div class="frame"><img src="../assets/img/devkit-top.webp" alt="Rendered top side of the drone kit board, with the ESP32-C3 module at the top, motor connectors on the left and right edges and the charger and power circuitry at the bottom" loading="lazy"></div>
-  <figcaption><b>Figure 1.</b> Top side of the kit board, rendered from its Gerber files.</figcaption>
-</figure>
-</section>
-
-<section>
-<h2>Design decisions</h2>
-<div class="prose">
-<ul>
-<li><strong>No soldering for pupils.</strong> JST connectors on the battery and motor outputs, and a USB-C receptacle for both power and programming.</li>
-<li><strong>A steady 3.3 V rail.</strong> A TPS63001 buck-boost converter holds 3.3 V across the LiPo battery's full discharge range. A diode-OR power path takes power from USB or the battery, with reverse-polarity protection, and a BQ24074 charges the battery.</li>
-<li><strong>Four motors from two chips.</strong> Two DRV8833 dual H-bridges drive the four motors.</li>
-<li><strong>Sensors that fit the pins.</strong> I ruled out sensors whose interfaces the microcontroller's free pins couldn't support, and presented the evidence to the team. The kit uses an ICM-42670-P IMU.</li>
-<li><strong>Safe for a classroom.</strong> Low-voltage rechargeable batteries and propeller guards, with the principles of the BS EN 71 toy-safety standard considered.</li>
-<li><strong>Fits the frame.</strong> I agreed the board's size and the position of parts, including the battery, with the mechanical team designing the chassis.</li>
-</ul>
-</div>
-<figure class="fig ">
-  <div class="frame paper"><a href="../assets/img/devkit-schematic.webp"><img src="../assets/img/devkit-schematic.webp" alt="Full schematic of the drone kit board" loading="lazy"></a></div>
-  <figcaption><b>Figure 2.</b> The kit's schematic. Select it to open the full-size image.</figcaption>
-</figure>
-</section>
-
-<section>
-<h2>Running the project</h2>
-<div class="prose">
-<p>The team compared candidate parts against fixed criteria: compatibility, communication protocol, reliability, function, footprint and cost. I put together a budget of about £500 with a contingency, which was approved, and compared quotes from several PCB manufacturers. Once the design passed ERC and DRC I released the Gerbers and handed ordering to the team.</p>
-<p>As Head of Electronics I lead a team of three to five engineers, approve every schematic and PCB layout before it's released, and run KiCad workshops for members.</p>
-</div>
-</section>
-
-<div class="links">
-  <a class="pad-link" href="https://github.com/KartikeSharan/engineering-projects/tree/main/gud-drone-devkit">Design files on GitHub</a>
-</div>
-</article>
-<nav class="pager" aria-label="More projects"><a href="flight-controller.html" rel="prev"><span>Previous</span>Drone flight controller</a><a href="risc16-cpu.html" rel="next" style="text-align:right"><span>Next</span>RISC16 processor</a></nav>
-</main>
-<footer class="foot">
-  <div class="wrap">
-    <div>
-      <h2>Get in touch</h2>
-      <p class="muted">The quickest way to reach me is email. I'm free for an internship across summer 2027.</p>
-      <div class="connector">
-  
-  <a class="pad-link" href="mailto:&#75;&#97;&#114;&#116;&#105;&#107;&#101;&#83;&#104;&#97;&#114;&#97;&#110;&#48;&#55;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">Email</a>
-  <a class="pad-link" href="https://www.linkedin.com/in/kartike-sharan/" rel="me">LinkedIn</a>
-  <a class="pad-link" href="https://github.com/KartikeSharan" rel="me">GitHub</a>
-</div>
-      <small>Rev 2026.11. Board renders are made from my Gerber files. Hosted on GitHub Pages.</small>
-    </div>
-    <fieldset class="mask-picker">
-      <legend>Solder mask colour</legend>
-      <div class="swatches">
-      <button type="button" data-mask="green" style="--sw:#123f2a" aria-pressed="true"><span class="label">Green</span></button>
-      <button type="button" data-mask="black" style="--sw:#1b1c1e" aria-pressed="false"><span class="label">Matte black</span></button>
-      <button type="button" data-mask="blue" style="--sw:#0f2f5c" aria-pressed="false"><span class="label">Blue</span></button>
-      <button type="button" data-mask="purple" style="--sw:#3a1d5c" aria-pressed="false"><span class="label">Purple</span></button>
-      <button type="button" data-mask="white" style="--sw:#f3f3ee" aria-pressed="false"><span class="label">White</span></button>
-      </div>
-    </fieldset>
-  </div>
-</footer>
-<script src="../assets/js/site.js" defer></script>
+<p class="pads" style="margin-top:44px"><a class="pad line" href="https://github.com/KartikeSharan/engineering-projects/tree/main/gud-drone-devkit">Design files on GitHub</a></p></main>
+<nav class="ends" aria-label="More projects"><a href="flight-controller.html"><span>Previous</span>Drone flight controller</a><a href="risc16-cpu.html"><span>Next</span>RISC16 processor</a></nav>
+<footer class="foot cover-foot"><div class="foot-in"><div><p>Questions about anything here? <a href="mailto:&#75;&#97;&#114;&#116;&#105;&#107;&#101;&#83;&#104;&#97;&#114;&#97;&#110;&#48;&#55;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">Email me</a>.</p><p>Set in Routed Gothic and Atkinson Hyperlegible. Last updated December 2026.</p></div><fieldset class="masks"><legend>Solder mask colour</legend><div><button type="button" data-mask="green" style="--sw:#0f4a39" aria-pressed="false" aria-label="Green" title="Green"></button><button type="button" data-mask="black" style="--sw:#22262a" aria-pressed="false" aria-label="Black" title="Black"></button><button type="button" data-mask="blue" style="--sw:#123b7c" aria-pressed="false" aria-label="Blue" title="Blue"></button><button type="button" data-mask="purple" style="--sw:#452472" aria-pressed="false" aria-label="Purple" title="Purple"></button><button type="button" data-mask="red" style="--sw:#881a21" aria-pressed="false" aria-label="Red" title="Red"></button></div></fieldset></div></footer>
+<script type="module" src="../assets/js/pages.js?v=20261225"></script>
 </body>
 </html>

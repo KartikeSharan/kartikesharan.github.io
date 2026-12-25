@@ -28,5 +28,5 @@
 <path class="bd-line" d="M450,170 H485 V185 H516" marker-end="url(#lb-arr)"/>
 <text class="bd-small" x="462" y="200">PWM</text>
 <path class="bd-line" d="M450,205 H470 V255 H516" marker-end="url(#lb-arr)"/>
-<text class="bd-small" x="476" y="250">event log</text>
+<text class="bd-small" x="474" y="268" text-anchor="middle">event log</text>
 </svg>
