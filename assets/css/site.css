@@ -723,6 +723,11 @@ table.data tr.hot td {
   background: #fff;
   padding: clamp(16px, 2.4vw, 30px);
 }
+@media (scripting: enabled) {
+  .lab:not([data-ready]) {
+    min-height: 60vh; /* holds the space while the panel loads */
+  }
+}
 .lab-head h3 {
   margin: 0 0 4px;
 }

@@ -17,7 +17,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/routed-gothic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20261227">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261228">
 <script>try{var m=matchMedia('(min-width:960px)').matches&&localStorage.getItem('mask');if(/^(black|blue|purple|red)$/.test(m))document.documentElement.setAttribute('data-mask',m)}catch(e){}</script>
 </head>
 <body class="">
@@ -25,12 +25,12 @@
 <header class="chip"><a class="chip-name" href="../">Kartike Sharan</a><nav aria-label="Main"><a href="../#projects" data-nav="projects" aria-current=page>Projects</a><a href="../#experience" data-nav="experience">Experience</a><a href="../reports.html" data-nav="reports">Reports</a><a href="../#contact" data-nav="contact">Contact</a></nav></header>
 <div class="banner"><canvas data-art="qm" data-at=".85 .5" aria-hidden="true"></canvas><div class="banner-in"><h1>Boolean minimiser</h1><p class="lead">My Quine-McCluskey program, running in your browser. Give it a truth table and it finds a simplified expression, showing every step.</p></div></div>
 <main id="main" class="sheet doc"><dl class="facts"><div><dt>Course</dt><dd>Introductory Programming 2, Glasgow, 2025</dd></div><div><dt>Original</dt><dd>Python</dd></div><div><dt>Here</dt><dd>Up to six variables, with don’t-care terms</dd></div><div><dt>Checked</dt><dd>Same answer as the Python program on 6,000 random functions</dd></div></dl>
-<section><h2>Try it</h2><div class="lab" data-lab="qm"><p>The interactive version needs JavaScript. The Python program is on GitHub.</p></div></section>
+<section><h2>Try it</h2><div class="lab" data-lab="qm"><noscript><p>The interactive version needs JavaScript. The Python program is on GitHub.</p></noscript></div></section>
 <section><h2>Why bother?</h2><div class="side"><div class="prose"><p>Every term in a Boolean expression costs gates on a chip. A Karnaugh map simplifies an expression by eye, and it works well up to four variables. Beyond that the patterns are hard to see, so it helps to have a method a computer can follow. Quine-McCluskey is that method.</p><p>My program stores each term as two integers, one for the bits and one marking the positions that no longer matter. Two terms combine when their marks match and their bits differ in exactly one place, which is a single exclusive-OR and a bit count.</p></div><div class="prose"><p>Finding the prime implicants is exact. Choosing between them is harder. The program takes the essential ones first, then keeps picking whichever covers the most rows still left. That is quick and nearly always good, but with five or more variables it can leave an extra term. Petrick’s method would guarantee the smallest answer, and it’s the first thing I’d add.</p></div></div></section>
 
 <p class="pads" style="margin-top:44px"><a class="pad line" href="https://github.com/KartikeSharan/engineering-projects/tree/main/quine-mccluskey">Python code on GitHub</a><a class="pad line" href="../assets/reports/quine-mccluskey.pdf">Quine-McCluskey minimisation (PDF)</a></p></main>
 <nav class="ends" aria-label="More projects"><a href="radio-link.html"><span>Previous</span>A 64-QAM radio link</a><a href="rover-control.html"><span>Next</span>Steering a rover</a></nav>
 <footer class="foot cover-foot"><div class="foot-in"><div><p>Questions about anything here? <a href="mailto:&#75;&#97;&#114;&#116;&#105;&#107;&#101;&#83;&#104;&#97;&#114;&#97;&#110;&#48;&#55;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">Email me</a>.</p><p>Set in Routed Gothic and Atkinson Hyperlegible. Last updated December 2026.</p></div><fieldset class="masks"><legend>Solder mask colour</legend><div><button type="button" data-mask="green" style="--sw:#0f4a39" aria-pressed="false" aria-label="Green" title="Green"></button><button type="button" data-mask="black" style="--sw:#22262a" aria-pressed="false" aria-label="Black" title="Black"></button><button type="button" data-mask="blue" style="--sw:#123b7c" aria-pressed="false" aria-label="Blue" title="Blue"></button><button type="button" data-mask="purple" style="--sw:#452472" aria-pressed="false" aria-label="Purple" title="Purple"></button><button type="button" data-mask="red" style="--sw:#881a21" aria-pressed="false" aria-label="Red" title="Red"></button></div></fieldset></div></footer>
-<script type="module" src="../assets/js/pages.js?v=20261227"></script>
+<script type="module" src="../assets/js/pages.js?v=20261228"></script>
 </body>
 </html>

@@ -19,7 +19,7 @@ MASKS = [
     ('purple', '#452472', 'Purple'),
     ('red', '#881a21', 'Red'),
 ]
-VER = '20261227'  # change this with every publish, so that browsers fetch the new CSS and scripts
+VER = '20261228'  # change this with every publish, so that browsers fetch the new CSS and scripts
 WIDE = '(min-width: 960px) and (min-aspect-ratio: 1/1)'  # where the 3D board is shown: the same rule is in home.css and home.js
 NARROW = 'not all and ' + WIDE
 BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
@@ -79,7 +79,7 @@ class B:
         return f'<figure class="fig diagram"><div class="scroll" tabindex="0" role="group" aria-label="{label}">{read(name)}</div>{extra}<figcaption>{cap}{swipe}</figcaption></figure>'
 
     def lab(self, name, fallback, **data):
-        return f'<div class="lab" data-lab="{name}"' + ''.join(f' data-{k}="{attr(v)}"' for k, v in data.items()) + f'>{fallback}</div>'
+        return f'<div class="lab" data-lab="{name}"' + ''.join(f' data-{k}="{attr(v)}"' for k, v in data.items()) + f'><noscript>{fallback}</noscript></div>'
 
     def table(self, cap, head, rows):
         def cell(v, i):

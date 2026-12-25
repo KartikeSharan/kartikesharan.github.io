@@ -139,16 +139,3 @@ export function perFrame(fn) {
       });
   };
 }
-/** Builds a panel when it is about to scroll into view */
-export function whenNear(el, fn) {
-  const io = new IntersectionObserver(
-    es => {
-      if (es.some(e => e.isIntersecting)) {
-        io.disconnect();
-        fn(el);
-      }
-    },
-    { rootMargin: '500px' },
-  );
-  io.observe(el);
-}

@@ -1,22 +1,24 @@
 // Runs on every page: fine-line artwork, the two interactive panels and the solder mask picker.
 import { watchArt, paint } from './art.js';
-import { whenNear } from './lib/ui.js';
 
 watchArt();
 
-// The panels are only downloaded when the page is scrolled near them.
+// The two panels that run in the browser. They are small, so they load straight away.
 const PANELS = {
   link: async () => (await import('./labs/qam.js')).linkLab,
   qm: async () => (await import('./labs/qm.js')).qmLab,
 };
-document.querySelectorAll('[data-lab]').forEach(el =>
-  whenNear(el, async () => {
+document.querySelectorAll('[data-lab]').forEach(async el => {
+  try {
     const build = await PANELS[el.dataset.lab]();
     el.replaceChildren();
-    await build(el);
-    el.dataset.ready = '1';
-  }),
-);
+    build(el);
+  } catch (e) {
+    el.textContent = 'This part didn’t load. Reload the page to try again.';
+    throw e;
+  }
+  el.dataset.ready = '1';
+});
 
 // A project's drawing traces itself again when the mouse moves onto its tile.
 document.querySelectorAll('.tile').forEach(tile =>
