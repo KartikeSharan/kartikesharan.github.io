@@ -19,7 +19,7 @@ MASKS = [
     ('purple', '#452472', 'Purple'),
     ('red', '#881a21', 'Red'),
 ]
-VER = '20261228'  # change this with every publish, so that browsers fetch the new CSS and scripts
+VER = '20261229'  # change this with every publish, so that browsers fetch the new CSS and scripts
 WIDE = '(min-width: 960px) and (min-aspect-ratio: 1/1)'  # where the 3D board is shown: the same rule is in home.css and home.js
 NARROW = 'not all and ' + WIDE
 BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
@@ -138,7 +138,7 @@ def head(title, desc, pre, path, cls='', image='assets/img/og.jpg', extra='', cs
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{pre}assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{pre}assets/fonts/routed-gothic.woff2" as="font" type="font/woff2" crossorigin>
-{extra}{''.join(f'<link rel="stylesheet" href="{pre}assets/css/{c}.css?v={VER}">' + chr(10) for c in ('site', *css))}<script>try{{var m=matchMedia('(min-width:960px)').matches&&localStorage.getItem('mask');if(/^(black|blue|purple|red)$/.test(m))document.documentElement.setAttribute('data-mask',m)}}catch(e){{}}</script>
+{extra}{''.join(f'<link rel="stylesheet" href="{pre}assets/css/{c}.css?v={VER}">' + chr(10) for c in ('site', *css))}<script>try{{var m=matchMedia('(min-width:960px)').matches&&localStorage.getItem('mask');if(/^(black|blue|purple|red)$/.test(m))document.documentElement.setAttribute('data-mask',m)}}catch(e){{}}{"document.documentElement.classList.add('at-top')" if cls == 'home' else ''}</script>
 </head>
 <body class="{cls}">
 <a class="skip" href="#main">Skip to content</a>

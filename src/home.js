@@ -27,8 +27,13 @@ let started = false;
 async function startBoard() {
   if (started || !wide.matches) return;
   started = true;
-  const { start } = await import('./journey.js');
-  $('#simple').checked = start(wide, stored.get('view'));
+  try {
+    const { start } = await import('./journey.js');
+    $('#simple').checked = start(wide, stored.get('view'));
+  } catch (e) {
+    document.documentElement.classList.remove('at-top'); // the map stays hidden beside the opening text, so show it now
+    throw e;
+  }
 }
 startBoard();
 wide.addEventListener('change', startBoard); // a tablet turned on its side
