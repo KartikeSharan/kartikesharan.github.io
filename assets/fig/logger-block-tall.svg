@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 470" role="img"><title>Block diagram of the cold-chain logger hardware</title>
+<defs><marker id="lot-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="bd-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="bd-box" x="8" y="4" width="156" height="56" rx="6"/>
+<text class="bd-text" x="86" y="28" text-anchor="middle">TMP102</text>
+<text class="bd-small" x="86" y="46" text-anchor="middle">temperature</text>
+<rect class="bd-box" x="176" y="4" width="156" height="56" rx="6"/>
+<text class="bd-text" x="254" y="28" text-anchor="middle">ADXL345</text>
+<text class="bd-small" x="254" y="46" text-anchor="middle">accelerometer</text>
+<path class="bd-line" d="M86,64 V116" marker-start="url(#lot-arr)" marker-end="url(#lot-arr)"/>
+<path class="bd-line" d="M254,64 V116" marker-start="url(#lot-arr)" marker-end="url(#lot-arr)"/>
+<text class="bd-small" x="96" y="96" text-anchor="start">I2C</text>
+<text class="bd-small" x="264" y="96" text-anchor="start">SPI</text>
+<rect class="bd-chip" x="8" y="120" width="324" height="84" rx="6"/>
+<text class="bd-text" x="170" y="149" text-anchor="middle">NUCLEO-L432KC</text>
+<text class="bd-small" x="170" y="167" text-anchor="middle">STM32L432KC, Arm Cortex-M4F</text>
+<text class="bd-small" x="170" y="185" text-anchor="middle">Mbed OS 6</text>
+<rect class="bd-box" x="120" y="226" width="212" height="46" rx="6"/>
+<text class="bd-text" x="226" y="254" text-anchor="middle">Push-button</text>
+<path class="bd-line" d="M116,249 H36 V208" marker-end="url(#lot-arr)"/>
+<text class="bd-small" x="48" y="241" text-anchor="start">interrupt</text>
+<rect class="bd-box" x="120" y="288" width="212" height="46" rx="6"/>
+<text class="bd-text" x="226" y="316" text-anchor="middle">Green and red LEDs</text>
+<path class="bd-line" d="M20,204 V435"/>
+<path class="bd-line" d="M20,311 H116" marker-end="url(#lot-arr)"/>
+<rect class="bd-box" x="120" y="350" width="212" height="46" rx="6"/>
+<text class="bd-text" x="226" y="378" text-anchor="middle">Buzzer</text>
+<path class="bd-line" d="M20,373 H116" marker-end="url(#lot-arr)"/>
+<text class="bd-small" x="48" y="365" text-anchor="start">PWM</text>
+<rect class="bd-box" x="120" y="412" width="212" height="46" rx="6"/>
+<text class="bd-text" x="226" y="440" text-anchor="middle">Serial to PC</text>
+<path class="bd-line" d="M20,435 H116" marker-end="url(#lot-arr)"/>
+<text class="bd-small" x="48" y="427" text-anchor="start">event log</text>
+</svg>

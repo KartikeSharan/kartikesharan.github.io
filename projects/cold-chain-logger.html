@@ -17,15 +17,15 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/routed-gothic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20261225">
-<script>try{var m=localStorage.getItem('mask');if(/^(black|blue|purple|red)$/.test(m))document.documentElement.setAttribute('data-mask',m)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css?v=20261226">
+<script>try{var m=matchMedia('(min-width:960px)').matches&&localStorage.getItem('mask');if(/^(black|blue|purple|red)$/.test(m))document.documentElement.setAttribute('data-mask',m)}catch(e){}</script>
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
 <header class="chip"><a class="chip-name" href="../">Kartike Sharan</a><nav aria-label="Main"><a href="../#projects" data-nav="projects" aria-current=page>Projects</a><a href="../#experience" data-nav="experience">Experience</a><a href="../reports.html" data-nav="reports">Reports</a><a href="../#contact" data-nav="contact">Contact</a></nav></header>
 <div class="banner"><canvas data-art="logger" data-at=".85 .5" aria-hidden="true"></canvas><div class="banner-in"><h1>Cold-chain transport logger</h1><p class="lead">An STM32 logger that watches temperature and knocks while a package is moving, and sounds an alarm when either goes out of range.</p></div></div>
 <main id="main" class="sheet doc"><dl class="facts"><div><dt>Team</dt><dd>Pair project with Elyas Omar</dd></div><div><dt>Course</dt><dd>Embedded Processors, UESTC, 2026: 82%</dd></div><div><dt>Board</dt><dd>NUCLEO-L432KC (Arm Cortex-M4F)</dd></div><div><dt>Sensors</dt><dd>TMP102 on I2C, ADXL345 on SPI</dd></div><div><dt>Tools</dt><dd>C++, Mbed OS 6, Keil Studio</dd></div></dl>
-<section><h2>How it works</h2><div class="side"><div class="prose"><p>Medicines and vaccines have to stay within a temperature range in transit, and a dropped box can damage them too. The logger sits idle until a button press starts a journey. It then reads both sensors every two seconds, sleeping in between, and logs every event.</p><p>If the temperature leaves its range or the accelerometer feels a shock, the red LED comes on and a 2 kHz tone beeps. Three good temperature readings in a row return it to normal. A second button press ends the journey and prints the full log.</p><p>The design follows the World Health Organization’s 2 to 8 °C range for vaccines and a 2 g shock limit. The build we submitted has its limits set to 20 to 30 °C and 1.2 g.</p></div><figure class="fig"><img src="../assets/img/logger-demo.webp" alt="The logger on a breadboard, connected to a laptop showing its serial output" width="960" height="424" loading="lazy" decoding="async"><figcaption>The breadboard build during our demonstration, with the event log on the laptop.</figcaption></figure></div><figure class="fig diagram"><div class="scroll" tabindex="0" role="group" aria-label="Diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 270" role="img"><title>State diagram of the cold-chain logger: idle, transport and alert</title>
+<section><h2>How it works</h2><div class="side"><div class="prose"><p>Medicines and vaccines have to stay within a temperature range in transit, and a dropped box can damage them too. The logger sits idle until a button press starts a journey. It then reads both sensors every two seconds, sleeping in between, and logs every event.</p><p>If the temperature leaves its range or the accelerometer feels a shock, the red LED comes on and a 2 kHz tone beeps. Three good temperature readings in a row return it to normal. A second button press ends the journey and prints the full log.</p><p>The design follows the World Health Organization’s 2 to 8 °C range for vaccines and a 2 g shock limit. The build we submitted has its limits set to 20 to 30 °C and 1.2 g.</p></div><figure class="fig"><a href="../assets/img/logger-demo.webp"><img src="../assets/img/logger-demo.webp" alt="The logger on a breadboard, connected to a laptop showing its serial output" width="960" height="424" loading="lazy" decoding="async"></a><figcaption>The breadboard build during our demonstration, with the event log on the laptop.</figcaption></figure></div><figure class="fig diagram"><div class="scroll" tabindex="0" role="group" aria-label="Diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 270" role="img"><title>State diagram of the cold-chain logger: idle, transport and alert</title>
 <defs><marker id="ls-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="bd-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="bd-box" x="20" y="90" width="140" height="64" rx="6"/>
 <text class="bd-text" x="90" y="120" text-anchor="middle">Idle</text>
@@ -51,6 +51,32 @@
 <text class="bd-small" x="350" y="244" text-anchor="middle">button: stop, print event log</text>
 <path class="bd-line thin" d="M90,30 V86" marker-end="url(#ls-arr)"/>
 <text class="bd-small" x="100" y="40">power on</text>
+</svg></div><div class="upright"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 444" role="img"><title>State diagram of the cold-chain logger: idle, transport and alert</title>
+<defs><marker id="lot-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="bd-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<path class="bd-line" d="M170,0 V22" marker-end="url(#lot-arr)"/>
+<text class="bd-small" x="178" y="14" text-anchor="start">power on</text>
+<rect class="bd-box" x="85" y="26" width="170" height="60" rx="6"/>
+<text class="bd-text" x="170" y="52" text-anchor="middle">Idle</text>
+<text class="bd-small" x="170" y="70" text-anchor="middle">sensors not sampled</text>
+<rect class="bd-box" x="85" y="176" width="170" height="60" rx="6"/>
+<text class="bd-text" x="170" y="202" text-anchor="middle">Transport</text>
+<text class="bd-small" x="170" y="220" text-anchor="middle">sample every 2 s</text>
+<rect class="bd-box" x="85" y="326" width="170" height="60" rx="6"/>
+<text class="bd-text" x="170" y="352" text-anchor="middle">Alert</text>
+<text class="bd-small" x="170" y="370" text-anchor="middle">red LED, 2 kHz beep</text>
+<path class="bd-line" d="M130,86 V172" marker-end="url(#lot-arr)"/>
+<text class="bd-small" x="122" y="134" text-anchor="end">button: start</text>
+<path class="bd-line" d="M210,176 V90" marker-end="url(#lot-arr)"/>
+<text class="bd-small" x="218" y="126" text-anchor="start">button: stop,</text>
+<text class="bd-small" x="218" y="143" text-anchor="start">print event log</text>
+<path class="bd-line" d="M130,236 V322" marker-end="url(#lot-arr)"/>
+<text class="bd-small" x="122" y="276" text-anchor="end">temperature out</text>
+<text class="bd-small" x="122" y="293" text-anchor="end">of range, or shock</text>
+<path class="bd-line" d="M210,326 V240" marker-end="url(#lot-arr)"/>
+<text class="bd-small" x="218" y="276" text-anchor="start">3 good readings</text>
+<text class="bd-small" x="218" y="293" text-anchor="start">in a row</text>
+<path class="bd-line" d="M170,386 V412 H330 V56 H259" marker-end="url(#lot-arr)"/>
+<text class="bd-small" x="170" y="434" text-anchor="middle">button: stop, print event log</text>
 </svg></div><figcaption>The three states and what moves the logger between them.</figcaption></figure><figure class="fig diagram"><div class="scroll" tabindex="0" role="group" aria-label="Diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" role="img"><title>Block diagram of the cold-chain logger hardware</title>
 <defs><marker id="lb-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="bd-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="bd-chip" x="250" y="80" width="200" height="140" rx="6"/>
@@ -82,6 +108,38 @@
 <text class="bd-small" x="462" y="200">PWM</text>
 <path class="bd-line" d="M450,205 H470 V255 H516" marker-end="url(#lb-arr)"/>
 <text class="bd-small" x="474" y="268" text-anchor="middle">event log</text>
+</svg></div><div class="upright"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 470" role="img"><title>Block diagram of the cold-chain logger hardware</title>
+<defs><marker id="lot-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="bd-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="bd-box" x="8" y="4" width="156" height="56" rx="6"/>
+<text class="bd-text" x="86" y="28" text-anchor="middle">TMP102</text>
+<text class="bd-small" x="86" y="46" text-anchor="middle">temperature</text>
+<rect class="bd-box" x="176" y="4" width="156" height="56" rx="6"/>
+<text class="bd-text" x="254" y="28" text-anchor="middle">ADXL345</text>
+<text class="bd-small" x="254" y="46" text-anchor="middle">accelerometer</text>
+<path class="bd-line" d="M86,64 V116" marker-start="url(#lot-arr)" marker-end="url(#lot-arr)"/>
+<path class="bd-line" d="M254,64 V116" marker-start="url(#lot-arr)" marker-end="url(#lot-arr)"/>
+<text class="bd-small" x="96" y="96" text-anchor="start">I2C</text>
+<text class="bd-small" x="264" y="96" text-anchor="start">SPI</text>
+<rect class="bd-chip" x="8" y="120" width="324" height="84" rx="6"/>
+<text class="bd-text" x="170" y="149" text-anchor="middle">NUCLEO-L432KC</text>
+<text class="bd-small" x="170" y="167" text-anchor="middle">STM32L432KC, Arm Cortex-M4F</text>
+<text class="bd-small" x="170" y="185" text-anchor="middle">Mbed OS 6</text>
+<rect class="bd-box" x="120" y="226" width="212" height="46" rx="6"/>
+<text class="bd-text" x="226" y="254" text-anchor="middle">Push-button</text>
+<path class="bd-line" d="M116,249 H36 V208" marker-end="url(#lot-arr)"/>
+<text class="bd-small" x="48" y="241" text-anchor="start">interrupt</text>
+<rect class="bd-box" x="120" y="288" width="212" height="46" rx="6"/>
+<text class="bd-text" x="226" y="316" text-anchor="middle">Green and red LEDs</text>
+<path class="bd-line" d="M20,204 V435"/>
+<path class="bd-line" d="M20,311 H116" marker-end="url(#lot-arr)"/>
+<rect class="bd-box" x="120" y="350" width="212" height="46" rx="6"/>
+<text class="bd-text" x="226" y="378" text-anchor="middle">Buzzer</text>
+<path class="bd-line" d="M20,373 H116" marker-end="url(#lot-arr)"/>
+<text class="bd-small" x="48" y="365" text-anchor="start">PWM</text>
+<rect class="bd-box" x="120" y="412" width="212" height="46" rx="6"/>
+<text class="bd-text" x="226" y="440" text-anchor="middle">Serial to PC</text>
+<path class="bd-line" d="M20,435 H116" marker-end="url(#lot-arr)"/>
+<text class="bd-small" x="48" y="427" text-anchor="start">event log</text>
 </svg></div><figcaption>Two sensors on separate buses, the button on an interrupt and the buzzer on PWM.</figcaption></figure></section>
 <section><h2>A fault worth remembering</h2><div class="prose"><p>Partway through, both sensors stopped responding at once. I tested each one on its own, which pointed to the board instead of our code. On the NUCLEO-L432KC, two solder bridges join a pair of the pins we were using for SPI to the I2C pins. Moving SPI to free pins fixed it.</p></div></section>
 <section><h2>Code structure</h2><div class="prose"><p>The code is split into modules, each with its own header: the main state machine, a driver for each sensor, and the event log. The button only sets a flag inside its interrupt, and the main loop does the work, because printing and sleeping aren’t safe inside an interrupt handler.</p></div></section>
@@ -89,6 +147,6 @@
 <p class="pads" style="margin-top:44px"><a class="pad line" href="https://github.com/KartikeSharan/engineering-projects/tree/main/stm32-embedded/cold-chain-logger">Code on GitHub</a></p></main>
 <nav class="ends" aria-label="More projects"><a href="uas-aircraft.html"><span>Previous</span>An aircraft for the UAS Challenge</a><a href="amplifiers.html"><span>Next</span>Amplifiers, simulated and built</a></nav>
 <footer class="foot cover-foot"><div class="foot-in"><div><p>Questions about anything here? <a href="mailto:&#75;&#97;&#114;&#116;&#105;&#107;&#101;&#83;&#104;&#97;&#114;&#97;&#110;&#48;&#55;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">Email me</a>.</p><p>Set in Routed Gothic and Atkinson Hyperlegible. Last updated December 2026.</p></div><fieldset class="masks"><legend>Solder mask colour</legend><div><button type="button" data-mask="green" style="--sw:#0f4a39" aria-pressed="false" aria-label="Green" title="Green"></button><button type="button" data-mask="black" style="--sw:#22262a" aria-pressed="false" aria-label="Black" title="Black"></button><button type="button" data-mask="blue" style="--sw:#123b7c" aria-pressed="false" aria-label="Blue" title="Blue"></button><button type="button" data-mask="purple" style="--sw:#452472" aria-pressed="false" aria-label="Purple" title="Purple"></button><button type="button" data-mask="red" style="--sw:#881a21" aria-pressed="false" aria-label="Red" title="Red"></button></div></fieldset></div></footer>
-<script type="module" src="../assets/js/pages.js?v=20261225"></script>
+<script type="module" src="../assets/js/pages.js?v=20261226"></script>
 </body>
 </html>

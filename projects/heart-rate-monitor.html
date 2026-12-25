@@ -17,8 +17,8 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/routed-gothic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20261225">
-<script>try{var m=localStorage.getItem('mask');if(/^(black|blue|purple|red)$/.test(m))document.documentElement.setAttribute('data-mask',m)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css?v=20261226">
+<script>try{var m=matchMedia('(min-width:960px)').matches&&localStorage.getItem('mask');if(/^(black|blue|purple|red)$/.test(m))document.documentElement.setAttribute('data-mask',m)}catch(e){}</script>
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
@@ -66,6 +66,46 @@
 <rect class="bd-box" x="520" y="280" width="220" height="66" rx="6"/>
 <text class="bd-text" x="630" y="308" text-anchor="middle">RGB LED</text>
 <text class="bd-small" x="630" y="328" text-anchor="middle">flashes with each beat</text>
+</svg></div><div class="upright"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 560" role="img"><title>Block diagram of the heart rate monitor</title>
+<defs><marker id="hrt-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="bd-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="bd-box" x="20" y="4" width="190" height="64" rx="6"/>
+<text class="bd-text" x="115" y="32" text-anchor="middle">Finger clip</text>
+<text class="bd-small" x="115" y="50" text-anchor="middle">IR LED and phototransistor</text>
+<path class="bd-line" d="M115,68 V100" marker-end="url(#hrt-arr)"/>
+<text class="bd-small" x="124" y="90" text-anchor="start">PPG</text>
+<rect class="bd-box" x="20" y="104" width="210" height="82" rx="6"/>
+<text class="bd-text" x="125" y="132" text-anchor="middle">Band-pass amplifier</text>
+<text class="bd-small" x="125" y="150" text-anchor="middle">two MCP6292 stages</text>
+<text class="bd-small" x="125" y="168" text-anchor="middle">3.3 V rail, 1.65 V reference</text>
+<path class="bd-line" d="M115,186 V218" marker-end="url(#hrt-arr)"/>
+<text class="bd-small" x="124" y="208" text-anchor="start">pulse</text>
+<rect class="bd-chip" x="20" y="222" width="300" height="82" rx="6"/>
+<text class="bd-text" x="170" y="250" text-anchor="middle">LPC1768 (mbed)</text>
+<text class="bd-small" x="170" y="268" text-anchor="middle">samples, smooths and finds each beat</text>
+<text class="bd-small" x="170" y="286" text-anchor="middle">BPM from the time between beats</text>
+<rect class="bd-box" x="238" y="28" width="98" height="52" rx="6"/>
+<text class="bd-text" x="287" y="50" text-anchor="middle">9 V battery</text>
+<text class="bd-small" x="287" y="68" text-anchor="middle">PP3</text>
+<path class="bd-line" d="M287,80 V126" marker-end="url(#hrt-arr)"/>
+<rect class="bd-box" x="246" y="130" width="82" height="52" rx="6"/>
+<text class="bd-text" x="287" y="152" text-anchor="middle">LM2937</text>
+<text class="bd-small" x="287" y="170" text-anchor="middle">9 V to 5 V</text>
+<path class="bd-line" d="M287,182 V218" marker-end="url(#hrt-arr)"/>
+<text class="bd-small" x="279" y="206" text-anchor="end">5 V</text>
+<path class="bd-line" d="M36,304 V511"/>
+<path class="bd-line" d="M36,348 H66" marker-end="url(#hrt-arr)"/>
+<path class="bd-line" d="M36,428 H66" marker-end="url(#hrt-arr)"/>
+<path class="bd-line" d="M36,511 H66" marker-end="url(#hrt-arr)"/>
+<rect class="bd-box" x="70" y="322" width="250" height="52" rx="6"/>
+<text class="bd-text" x="195" y="344" text-anchor="middle">Text LCD</text>
+<text class="bd-small" x="195" y="362" text-anchor="middle">beats per minute</text>
+<rect class="bd-box" x="70" y="390" width="250" height="76" rx="6"/>
+<text class="bd-text" x="195" y="415" text-anchor="middle">MAX7221 and 8×8 LEDs</text>
+<text class="bd-small" x="195" y="433" text-anchor="middle">beating heart or pulse trace</text>
+<text class="bd-small" x="195" y="451" text-anchor="middle">SPI, through 74HCT04 buffers</text>
+<rect class="bd-box" x="70" y="484" width="250" height="54" rx="6"/>
+<text class="bd-text" x="195" y="507" text-anchor="middle">RGB LED</text>
+<text class="bd-small" x="195" y="525" text-anchor="middle">flashes with each beat</text>
 </svg></div><figcaption>How the monitor’s parts fit together.</figcaption></figure></section>
 <section><h2>Results</h2><div class="prose"><p>On the finished board a resting reading of 58 beats per minute rose to 88 after a walk outside, and a smartwatch gave similar readings.</p></div></section>
 <section><h2>My part</h2><div class="prose"><p>We didn’t split the work into fixed roles. All four of us worked on the circuit, the layout in Allegro, building, testing and code. Until I left for Chengdu in February 2026 I acted as the team’s unofficial lead, and I set up our risk register.</p><p>The rest of the team did the life cycle assessment, the final report, the presentation, the photos and the videos after I left, so none of them are shown here.</p></div></section>
@@ -73,6 +113,6 @@
 </main>
 <nav class="ends" aria-label="More projects"><a href="line-following-robot.html"><span>Previous</span>Line-following robot</a><a href="stm32-labs.html"><span>Next</span>STM32 and real-time labs</a></nav>
 <footer class="foot cover-foot"><div class="foot-in"><div><p>Questions about anything here? <a href="mailto:&#75;&#97;&#114;&#116;&#105;&#107;&#101;&#83;&#104;&#97;&#114;&#97;&#110;&#48;&#55;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">Email me</a>.</p><p>Set in Routed Gothic and Atkinson Hyperlegible. Last updated December 2026.</p></div><fieldset class="masks"><legend>Solder mask colour</legend><div><button type="button" data-mask="green" style="--sw:#0f4a39" aria-pressed="false" aria-label="Green" title="Green"></button><button type="button" data-mask="black" style="--sw:#22262a" aria-pressed="false" aria-label="Black" title="Black"></button><button type="button" data-mask="blue" style="--sw:#123b7c" aria-pressed="false" aria-label="Blue" title="Blue"></button><button type="button" data-mask="purple" style="--sw:#452472" aria-pressed="false" aria-label="Purple" title="Purple"></button><button type="button" data-mask="red" style="--sw:#881a21" aria-pressed="false" aria-label="Red" title="Red"></button></div></fieldset></div></footer>
-<script type="module" src="../assets/js/pages.js?v=20261225"></script>
+<script type="module" src="../assets/js/pages.js?v=20261226"></script>
 </body>
 </html>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 444" role="img"><title>State diagram of the cold-chain logger: idle, transport and alert</title>
+<defs><marker id="lot-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="bd-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<path class="bd-line" d="M170,0 V22" marker-end="url(#lot-arr)"/>
+<text class="bd-small" x="178" y="14" text-anchor="start">power on</text>
+<rect class="bd-box" x="85" y="26" width="170" height="60" rx="6"/>
+<text class="bd-text" x="170" y="52" text-anchor="middle">Idle</text>
+<text class="bd-small" x="170" y="70" text-anchor="middle">sensors not sampled</text>
+<rect class="bd-box" x="85" y="176" width="170" height="60" rx="6"/>
+<text class="bd-text" x="170" y="202" text-anchor="middle">Transport</text>
+<text class="bd-small" x="170" y="220" text-anchor="middle">sample every 2 s</text>
+<rect class="bd-box" x="85" y="326" width="170" height="60" rx="6"/>
+<text class="bd-text" x="170" y="352" text-anchor="middle">Alert</text>
+<text class="bd-small" x="170" y="370" text-anchor="middle">red LED, 2 kHz beep</text>
+<path class="bd-line" d="M130,86 V172" marker-end="url(#lot-arr)"/>
+<text class="bd-small" x="122" y="134" text-anchor="end">button: start</text>
+<path class="bd-line" d="M210,176 V90" marker-end="url(#lot-arr)"/>
+<text class="bd-small" x="218" y="126" text-anchor="start">button: stop,</text>
+<text class="bd-small" x="218" y="143" text-anchor="start">print event log</text>
+<path class="bd-line" d="M130,236 V322" marker-end="url(#lot-arr)"/>
+<text class="bd-small" x="122" y="276" text-anchor="end">temperature out</text>
+<text class="bd-small" x="122" y="293" text-anchor="end">of range, or shock</text>
+<path class="bd-line" d="M210,326 V240" marker-end="url(#lot-arr)"/>
+<text class="bd-small" x="218" y="276" text-anchor="start">3 good readings</text>
+<text class="bd-small" x="218" y="293" text-anchor="start">in a row</text>
+<path class="bd-line" d="M170,386 V412 H330 V56 H259" marker-end="url(#lot-arr)"/>
+<text class="bd-small" x="170" y="434" text-anchor="middle">button: stop, print event log</text>
+</svg>

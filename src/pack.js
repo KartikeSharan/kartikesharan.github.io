@@ -12,6 +12,9 @@ export async function loadPack(url) {
   const n = new DataView(buf).getUint32(0, true);
   const head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n)));
   const arr = {};
-  for (const k in head.arrays) { const [o, len, t] = head.arrays[k]; arr[k] = new T[t](buf, 4 + n + o, len); }
+  for (const k in head.arrays) {
+    const [o, len, t] = head.arrays[k];
+    arr[k] = new T[t](buf, 4 + n + o, len);
+  }
   return { meta: head.meta, arr };
 }

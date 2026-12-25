@@ -1,13 +1,51 @@
-// Runs on every page: fine-line artwork, interactive panels and the solder mask picker.
+// Runs on every page: fine-line artwork, the two interactive panels and the solder mask picker.
 import { watchArt, paint } from './art.js';
 import { whenNear } from './lib/ui.js';
-const LABS = {
-  junction: () => import('./labs/devices.js').then(m => m.junctionLab), mos: () => import('./labs/devices.js').then(m => m.mosLab), mosfet: () => import('./labs/devices.js').then(m => m.mosfetLab),
-  link: () => import('./labs/qam.js').then(m => m.linkLab), qm: () => import('./labs/qm.js').then(m => m.qmLab), rover: () => import('./labs/rover.js').then(m => m.roverLab), cpu: () => import('./labs/cpu.js').then(m => m.cpuLab), xray: () => import('./xray.js').then(m => m.xray),
-};
+
 watchArt();
-document.querySelectorAll('[data-lab]').forEach(el => whenNear(el, async () => { const f = await LABS[el.dataset.lab](); if (el.dataset.lab !== 'xray') el.replaceChildren(); await f(el); el.dataset.ready = '1'; }));
-document.querySelectorAll('.tile').forEach(t => t.addEventListener('pointerenter', e => { const c = t.querySelector('canvas'); if (e.pointerType === 'mouse' && c && c.dataset.done) { delete c.dataset.done; paint(c); } }));
-const root = document.documentElement, bs = [...document.querySelectorAll('.masks button')];
-const show = m => { if (m === 'green') root.removeAttribute('data-mask'); else root.setAttribute('data-mask', m); bs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mask === m))); };
-bs.forEach(b => b.addEventListener('click', () => { const m = b.dataset.mask; show(m); try { localStorage.setItem('mask', m); } catch { /* private window */ } dispatchEvent(new CustomEvent('mask', { detail: m })); })); show(root.getAttribute('data-mask') || 'green');
+
+// The panels are only downloaded when the page is scrolled near them.
+const PANELS = {
+  link: async () => (await import('./labs/qam.js')).linkLab,
+  qm: async () => (await import('./labs/qm.js')).qmLab,
+};
+document.querySelectorAll('[data-lab]').forEach(el =>
+  whenNear(el, async () => {
+    const build = await PANELS[el.dataset.lab]();
+    el.replaceChildren();
+    await build(el);
+    el.dataset.ready = '1';
+  }),
+);
+
+// A project's drawing traces itself again when the mouse moves onto its tile.
+document.querySelectorAll('.tile').forEach(tile =>
+  tile.addEventListener('pointerenter', e => {
+    const c = tile.querySelector('canvas');
+    if (e.pointerType !== 'mouse' || !c.dataset.done) return;
+    delete c.dataset.done;
+    paint(c);
+  }),
+);
+
+// The solder mask picker. The choice is remembered, and the 3D board listens for the 'mask' event.
+const root = document.documentElement;
+const swatches = [...document.querySelectorAll('.masks button')];
+function showMask(name) {
+  if (name === 'green') root.removeAttribute('data-mask');
+  else root.setAttribute('data-mask', name);
+  swatches.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mask === name)));
+}
+swatches.forEach(b =>
+  b.addEventListener('click', () => {
+    const name = b.dataset.mask;
+    showMask(name);
+    try {
+      localStorage.setItem('mask', name);
+    } catch {
+      /* private window */
+    }
+    dispatchEvent(new CustomEvent('mask', { detail: name }));
+  }),
+);
+showMask(root.getAttribute('data-mask') || 'green');
